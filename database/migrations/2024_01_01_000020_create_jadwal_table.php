@@ -14,7 +14,7 @@ return new class extends Migration
             $table->date('tanggal');
             $table->time('jam_mulai');
             $table->time('jam_selesai');
-            $table->enum('status', ['tersedia', 'dibooking'])->default('tersedia');
+            $table->string('status', 20)->default('tersedia');
             $table->timestamps();
 
             $table->foreign('id_lapangan')

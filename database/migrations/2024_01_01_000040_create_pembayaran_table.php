@@ -15,11 +15,7 @@ return new class extends Migration
             $table->decimal('jumlah', 12, 2);
             $table->dateTime('tanggal_pembayaran')->nullable();
             $table->string('bukti_pembayaran')->nullable();
-            $table->enum('status_pembayaran', [
-                'menunggu_verifikasi',
-                'diverifikasi',
-                'ditolak',
-            ])->default('menunggu_verifikasi');
+            $table->string('status_pembayaran', 30)->default('menunggu_verifikasi');
             $table->timestamps();
 
             $table->foreign('id_booking')

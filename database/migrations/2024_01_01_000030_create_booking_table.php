@@ -16,12 +16,15 @@ return new class extends Migration
             $table->unsignedBigInteger('id_jadwal')->unique();
             $table->dateTime('tanggal_booking');
             $table->decimal('total_harga', 12, 2);
-            $table->enum('status_booking', [
+            $table->string('status_booking', 30)->default('menunggu_pembayaran');
+            /*
+             * Nilai status yang dipakai aplikasi:
                 'menunggu_pembayaran',
                 'menunggu_verifikasi',
                 'terkonfirmasi',
+                'lunas',
                 'dibatalkan',
-            ])->default('menunggu_pembayaran');
+             */
             $table->timestamps();
 
             $table->foreign('id_lapangan')

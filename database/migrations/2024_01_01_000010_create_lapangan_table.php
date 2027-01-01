@@ -17,7 +17,7 @@ return new class extends Migration
             $table->text('fasilitas')->nullable();
             $table->text('deskripsi')->nullable();
             $table->string('foto')->nullable();
-            $table->enum('status', ['aktif', 'nonaktif'])->default('aktif');
+            $table->string('status', 20)->default('aktif');
             $table->timestamps();
         });
     }

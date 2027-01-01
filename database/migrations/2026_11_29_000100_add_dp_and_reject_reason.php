@@ -14,16 +14,8 @@ return new class extends Migration
             $table->decimal('sisa_bayar', 12, 2)->default(0)->after('jumlah_dp');
         });
 
-        DB::statement("ALTER TABLE booking MODIFY status_booking ENUM(
-            'menunggu_pembayaran',
-            'menunggu_verifikasi',
-            'terkonfirmasi',
-            'lunas',
-            'dibatalkan'
-        ) NOT NULL DEFAULT 'menunggu_pembayaran'");
-
         Schema::table('pembayaran', function (Blueprint $table) {
-            $table->enum('jenis', ['dp', 'pelunasan'])->default('dp')->after('id_booking');
+            $table->string('jenis', 20)->default('dp')->after('id_booking');
             $table->text('alasan_tolak')->nullable()->after('status_pembayaran');
         });
 
@@ -33,7 +25,7 @@ return new class extends Migration
             $sisa = max((int) $row->total_harga - $dp, 0);
 
             if ($row->status_booking === 'terkonfirmasi') {
-                DB::table('booking')->where('id_booking', $row->id_booking)->update([
+            DB::table('booking')->where('id_booking', $row->id_booking)->update([
                     'jumlah_dp' => $row->total_harga,
                     'sisa_bayar' => 0,
                     'status_booking' => 'lunas',
@@ -52,13 +44,6 @@ return new class extends Migration
         Schema::table('pembayaran', function (Blueprint $table) {
             $table->dropColumn(['jenis', 'alasan_tolak']);
         });
-
-        DB::statement("ALTER TABLE booking MODIFY status_booking ENUM(
-            'menunggu_pembayaran',
-            'menunggu_verifikasi',
-            'terkonfirmasi',
-            'dibatalkan'
-        ) NOT NULL DEFAULT 'menunggu_pembayaran'");
 
         Schema::table('booking', function (Blueprint $table) {
             $table->dropColumn(['jumlah_dp', 'sisa_bayar']);
