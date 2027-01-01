@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\BookingService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
@@ -31,7 +33,7 @@ class PelangganController extends Controller
     {
         abort_unless($pelanggan->role === 'pelanggan', 404);
 
-        $pelanggan->load(['bookings' => fn ($q) => $q->with(['lapangan', 'jadwal'])->latest('tanggal_booking')]);
+        $pelanggan->load(['bookings' => fn ($q) => $q->with(['lapangan', 'jadwal', 'jadwals'])->latest('tanggal_booking')]);
 
         return view('admin.pelanggan.show', compact('pelanggan'));
     }
@@ -72,9 +74,17 @@ class PelangganController extends Controller
     {
         abort_unless($pelanggan->role === 'pelanggan', 404);
 
-        $pelanggan->delete();
+        DB::transaction(function () use ($pelanggan) {
+            $pelanggan->load(['bookings' => fn ($q) => $q->where('status_booking', '!=', 'dibatalkan')]);
+
+            foreach ($pelanggan->bookings as $booking) {
+                BookingService::batalkan($booking, 'Dibatalkan karena akun pelanggan dihapus.');
+            }
+
+            $pelanggan->delete();
+        });
 
         return redirect()->route('admin.pelanggan.index')
-            ->with('success', 'Pelanggan berhasil dihapus.');
+            ->with('success', 'Pelanggan berhasil dihapus. Slot jadwal aktif dibuka kembali.');
     }
 }

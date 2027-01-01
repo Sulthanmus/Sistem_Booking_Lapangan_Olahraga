@@ -2,6 +2,9 @@
 
 Aplikasi web Laravel 12 untuk pemesanan lapangan olahraga (futsal, badminton, basket, tenis) sesuai SKPL/DPPL.
 
+Panduan pengguna: [`USER_MANUAL.md`](USER_MANUAL.md) · PDF: [`USER_MANUAL.pdf`](USER_MANUAL.pdf)  
+DUPL (Dokumen Uji): [`DUPL_Sistem_Booking_Lapangan_Olahraga.pdf`](DUPL_Sistem_Booking_Lapangan_Olahraga.pdf)
+
 ## Peran
 
 | Role | Akses |
@@ -105,6 +108,15 @@ Buka: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 14. Admin verifikasi pembayaran  
 15. Admin kelola pelanggan  
 16. Pemilik laporan booking / transaksi / pendapatan  
+
+## Alur DP & pelunasan
+
+1. Booking dibuat → bayar **DP 30%** (batas **2 jam**, bisa diubah di `config/pembayaran.php`)
+2. Admin cek bukti → **verifikasi** atau **tolak + alasan** (bukti palsu/salah)
+3. DP diterima → status **terkonfirmasi**, sisa bisa dilunasi
+4. Pelunasan diverifikasi → **lunas**
+5. Lewat batas bayar DP tanpa verifikasi → booking **auto batal**, slot dibuka lagi
+6. Admin boleh batalkan booking aktif untuk bebaskan slot; pelanggan hanya sebelum DP lolos
 
 ## Struktur penting
 

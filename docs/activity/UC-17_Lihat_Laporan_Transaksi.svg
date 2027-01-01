@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="966" viewBox="0 0 1100 966">
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#1a2b22"/>
+  </marker>
+  <marker id="arrowRed" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+    <path d="M0,0 L10,4 L0,8 Z" fill="#b42318"/>
+  </marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="550" y="26" text-anchor="middle" font-family="Segoe UI, Arial" font-size="17" font-weight="700" fill="#15241c">Gambar 3.18 Activity Diagram — UC-17 Lihat Laporan Transaksi</text>
+<text x="550" y="46" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" fill="#5d6f66">Aktor: Pemilik/Pengelola · Sistem Booking Lapangan Olahraga</text>
+<rect x="40" y="62" width="1020" height="42" rx="6" fill="#f4f7f5" stroke="#c5d4cb"/>
+<circle cx="70" cy="83" r="7" fill="#15241c"/>
+<text x="84" y="87" font-family="Segoe UI, Arial" font-size="10" fill="#33443b">Initial</text>
+<circle cx="150" cy="83" r="8" fill="none" stroke="#15241c" stroke-width="2.5"/>
+<circle cx="150" cy="83" r="4.5" fill="#15241c"/>
+<text x="166" y="87" font-family="Segoe UI, Arial" font-size="10" fill="#33443b">Final</text>
+<rect x="230" y="72" width="70" height="22" rx="8" fill="#eef8f1" stroke="#1f7a4d"/>
+<text x="265" y="87" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#15241c">Action</text>
+<polygon points="360,83 375,70 390,83 375,96" fill="#fff8e8" stroke="#b7791f"/>
+<text x="400" y="87" font-family="Segoe UI, Arial" font-size="10" fill="#33443b">Decision</text>
+<line x1="490" y1="83" x2="545" y2="83" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="555" y="87" font-family="Segoe UI, Arial" font-size="10" fill="#33443b">Control flow</text>
+<text x="680" y="87" font-family="Segoe UI, Arial" font-size="10" fill="#33443b">[ya]/[tidak] = guard (cabang keputusan)</text>
+<line x1="930" y1="83" x2="980" y2="83" stroke="#b42318" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arrowRed)"/>
+<text x="990" y="87" font-family="Segoe UI, Arial" font-size="10" fill="#b42318">alt</text>
+<rect x="40" y="116" width="460" height="822" fill="#fbfdfc" stroke="#1f7a4d" stroke-width="1.6"/>
+<rect x="580" y="116" width="460" height="822" fill="#fbfcfe" stroke="#2f5d8a" stroke-width="1.6"/>
+<rect x="40" y="116" width="460" height="28" fill="#e7f5ec" stroke="#1f7a4d" stroke-width="1.6"/>
+<rect x="580" y="116" width="460" height="28" fill="#e8eef5" stroke="#2f5d8a" stroke-width="1.6"/>
+<text x="280" y="135" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1f7a4d">Pemilik/Pengelola</text>
+<text x="820" y="135" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#2f5d8a">Sistem</text>
+<line x1="280" y1="168" x2="280" y2="216" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 280 272 L 280 287 L 820 287 L 820 302" fill="none" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 820 358 L 820 373 L 280 373 L 280 388" fill="none" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 280 444 L 280 459 L 820 459 L 820 466" fill="none" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="820" y1="538" x2="820" y2="560" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="868" y="552" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="700" fill="#1f7a4d">[ya]</text>
+<line x1="820" y1="616" x2="820" y2="646" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="820" y1="702" x2="820" y2="746" stroke="#1a2b22" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 878 502 L 925 502 L 925 512" fill="none" stroke="#b42318" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+<text x="890" y="492" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#b42318">[tidak]</text>
+<rect x="907" y="490" width="156" height="44" rx="10" fill="#fff5f5" stroke="#b42318" stroke-width="1.5"/>
+<text x="985" y="511" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#7a271a">Tampilkan pesan</text>
+<text x="985" y="524" text-anchor="middle" font-family="Segoe UI, Arial" font-size="10" font-weight="600" fill="#7a271a">periode invalid</text>
+<line x1="985" y1="534" x2="985" y2="559" stroke="#b42318" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrowRed)"/>
+<circle cx="985" cy="570" r="10" fill="none" stroke="#b42318" stroke-width="2.4"/>
+<circle cx="985" cy="570" r="5" fill="#b42318"/>
+<circle cx="280" cy="158" r="10" fill="#15241c"/>
+<text x="280" y="142" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#5d6f66">start</text>
+<rect x="165" y="218" width="230" height="52" rx="14" fill="#eef8f1" stroke="#1f7a4d" stroke-width="1.8"/>
+<text x="280" y="241.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">Buka Laporan</text>
+<text x="280" y="256.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">Transaksi</text>
+<rect x="705" y="304" width="230" height="52" rx="14" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.8"/>
+<text x="820" y="327.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">Tampilkan form</text>
+<text x="820" y="342.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">periode</text>
+<rect x="165" y="390" width="230" height="52" rx="14" fill="#eef8f1" stroke="#1f7a4d" stroke-width="1.8"/>
+<text x="280" y="413.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">Pilih periode +</text>
+<text x="280" y="428.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">Tampilkan</text>
+<polygon points="820,468 878,502 820,536 762,502" fill="#fff8e8" stroke="#b7791f" stroke-width="2.2"/>
+<text x="820" y="506.85" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#7b4f12">Periode valid?</text>
+<rect x="705" y="562" width="230" height="52" rx="14" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.8"/>
+<text x="820" y="585.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">Ambil data pembayaran</text>
+<text x="820" y="600.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">periode tersebut</text>
+<rect x="705" y="648" width="230" height="52" rx="14" fill="#eef3f8" stroke="#2f5d8a" stroke-width="1.8"/>
+<text x="820" y="671.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">Tampilkan tabel</text>
+<text x="820" y="686.7" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" font-weight="600" fill="#15241c">transaksi</text>
+<circle cx="820" cy="760" r="12" fill="none" stroke="#15241c" stroke-width="3"/>
+<circle cx="820" cy="760" r="6.5" fill="#15241c"/>
+<text x="820" y="788" text-anchor="middle" font-family="Segoe UI, Arial" font-size="9" fill="#5d6f66">end</text>
+</svg>

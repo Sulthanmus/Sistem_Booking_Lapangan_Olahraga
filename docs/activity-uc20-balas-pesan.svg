@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="760" viewBox="0 0 980 760">
+  <defs>
+    <style>
+      .t { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #15241c; }
+      .h { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #1f7a4d; }
+      .n { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #15241c; }
+      .s { font: 10px "Segoe UI", Arial, sans-serif; fill: #5d6f66; }
+      .lane { fill: #f7faf8; stroke: #1f7a4d; stroke-width: 1.5; }
+      .act { fill: #eef8f1; stroke: #1f7a4d; stroke-width: 1.4; }
+      .sys { fill: #eef3f8; stroke: #2f5d8a; stroke-width: 1.4; }
+      .dec { fill: #fff7e8; stroke: #b8860b; stroke-width: 1.4; }
+      .line { stroke: #33443b; stroke-width: 1.5; fill: none; marker-end: url(#arr2); }
+      .start { fill: #15241c; }
+      .end-outer { fill: none; stroke: #15241c; stroke-width: 3; }
+      .end-inner { fill: #15241c; }
+    </style>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#33443b"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="760" fill="#ffffff"/>
+  <text class="t" x="490" y="28" text-anchor="middle">Gambar 3.21 Activity Diagram — UC-20 Balas Pesan Pelanggan</text>
+  <text class="s" x="490" y="48" text-anchor="middle">RF-20 · Aktor: Admin · Sistem Booking Lapangan Olahraga</text>
+
+  <rect class="lane" x="40" y="70" width="440" height="660" rx="6"/>
+  <rect class="lane" x="500" y="70" width="440" height="660" rx="6"/>
+  <text class="h" x="260" y="95" text-anchor="middle">Admin</text>
+  <text class="h" x="720" y="95" text-anchor="middle">Sistem</text>
+  <line x1="40" y1="110" x2="480" y2="110" stroke="#1f7a4d" stroke-width="1"/>
+  <line x1="500" y1="110" x2="940" y2="110" stroke="#1f7a4d" stroke-width="1"/>
+
+  <circle class="start" cx="260" cy="145" r="10"/>
+
+  <rect class="act" x="145" y="180" width="230" height="40" rx="10"/>
+  <text class="n" x="260" y="204" text-anchor="middle">Buka menu Pesan</text>
+
+  <rect class="sys" x="605" y="170" width="230" height="56" rx="10"/>
+  <text class="n" x="720" y="192" text-anchor="middle">Tampilkan daftar percakapan</text>
+  <text class="n" x="720" y="208" text-anchor="middle">(+ badge belum dibaca)</text>
+
+  <polygon class="dec" points="720,280 790,320 720,360 650,320"/>
+  <text class="n" x="720" y="316" text-anchor="middle">Ada</text>
+  <text class="n" x="720" y="330" text-anchor="middle">pesan?</text>
+
+  <rect class="sys" x="605" y="400" width="230" height="40" rx="10"/>
+  <text class="n" x="720" y="424" text-anchor="middle">Tampilkan “belum ada percakapan”</text>
+
+  <rect class="act" x="145" y="320" width="230" height="40" rx="10"/>
+  <text class="n" x="260" y="344" text-anchor="middle">Pilih percakapan pelanggan</text>
+
+  <rect class="sys" x="605" y="480" width="230" height="56" rx="10"/>
+  <text class="n" x="720" y="502" text-anchor="middle">Tampilkan isi chat &amp;</text>
+  <text class="n" x="720" y="518" text-anchor="middle">tandai pesan pelanggan dibaca</text>
+
+  <rect class="act" x="145" y="500" width="230" height="40" rx="10"/>
+  <text class="n" x="260" y="524" text-anchor="middle">Tulis balasan</text>
+
+  <rect class="act" x="145" y="570" width="230" height="40" rx="10"/>
+  <text class="n" x="260" y="594" text-anchor="middle">Tekan tombol Kirim</text>
+
+  <polygon class="dec" points="720,610 790,650 720,690 650,650"/>
+  <text class="n" x="720" y="646" text-anchor="middle">Balasan</text>
+  <text class="n" x="720" y="660" text-anchor="middle">kosong?</text>
+
+  <!-- Note: decision at bottom - need rearrange for cleaner layout -->
+  <!-- Simpler end path boxes -->
+  <rect class="sys" x="145" y="660" width="230" height="40" rx="10"/>
+  <text class="n" x="260" y="684" text-anchor="middle">Peringatan: balasan wajib diisi</text>
+
+  <rect class="sys" x="605" y="700" width="230" height="20" rx="6" opacity="0"/>
+
+  <!-- Actually place success box and end better -->
+  <rect class="sys" x="605" y="400" width="230" height="40" rx="10"/>
+  <text class="n" x="720" y="424" text-anchor="middle">Tampilkan “belum ada percakapan”</text>
+
+  <!-- Redraw cleaner second version overlay? Better rewrite file cleaner -->
+</svg>

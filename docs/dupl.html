@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>DUPL — Sistem Booking Lapangan Olahraga</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root { --ink:#15241c; --muted:#5d6f66; --brand:#1f7a4d; --line:#d7e2db; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Times New Roman", Times, serif; color:var(--ink); font-size:11pt; line-height:1.4; }
+  .cover {
+    page-break-after: always; min-height: 250mm; border: 2px solid #222;
+    padding: 18mm 14mm; display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .cover h1 { text-align:center; font-size:18pt; margin: 8px 0; }
+  .cover h2 { text-align:center; font-size:16pt; margin: 4px 0 18px; }
+  .cover .center { text-align:center; }
+  .meta-box { border:1px solid #222; margin-top:24px; }
+  .meta-box table { width:100%; border-collapse:collapse; font-size:10pt; }
+  .meta-box td { border:1px solid #222; padding:6px 8px; }
+  h1.doc { font-size:14pt; margin-top:0; }
+  h2 { font-size:12.5pt; margin-top:18px; border-bottom:1px solid #999; padding-bottom:3px; page-break-after:avoid; }
+  h3 { font-size:11.5pt; margin-top:14px; page-break-after:avoid; }
+  h4 { font-size:11pt; margin-top:10px; page-break-after:avoid; }
+  table.std { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:9.5pt; }
+  table.std th, table.std td { border:1px solid #444; padding:5px 6px; vertical-align:top; text-align:left; }
+  table.std th { background:#efefef; }
+  .check { white-space:nowrap; }
+  .note { font-size:9.5pt; color:var(--muted); }
+  .pagebreak { page-break-before: always; }
+  ol, ul { margin-top:4px; }
+  .toc li { margin:3px 0; }
+  pre.flow {
+    font-family: Consolas, monospace; font-size:9pt; background:#f6f6f6;
+    border:1px solid #ccc; padding:10px; white-space:pre-wrap;
+  }
+  .footer-note { margin-top:20px; font-size:9pt; color:#555; border-top:1px solid #ccc; padding-top:6px; }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover">
+  <div>
+    <p class="center" style="font-size:14pt; font-weight:bold; margin-top:20px;">DOKUMEN UJI PERANGKAT LUNAK</p>
+    <h1>Sistem Booking Lapangan Olahraga</h1>
+    <p class="center">untuk:</p>
+    <p class="center"><strong>Pengelola Lapangan Olahraga / Pemilik</strong></p>
+    <br>
+    <p class="center">Dipersiapkan oleh:</p>
+    <p class="center">
+      Sulthan Musyaffa Putra Sadarisman — 103012400232<br>
+      Aurel Betran Attala — 103012400292<br>
+      Muhammad Miqdad Aditya — 103012400351<br>
+      Aditya Putra Pratama — 103012400403
+    </p>
+    <p class="center">Prodi S1 Informatika — Universitas Telkom</p>
+  </div>
+  <div class="meta-box">
+    <table>
+      <tr>
+        <td rowspan="2" style="width:35%"><strong>Prodi S1 Informatika<br>Universitas Telkom</strong></td>
+        <td><strong>Nomor Dokumen</strong></td>
+        <td><strong>Halaman</strong></td>
+      </tr>
+      <tr>
+        <td>DUPL-013 Sistem Booking Lapangan</td>
+        <td>1 / 12</td>
+      </tr>
+      <tr>
+        <td></td>
+        <td><strong>Revisi</strong> 00</td>
+        <td><strong>Tgl:</strong> 12 Desember 2026</td>
+      </tr>
+    </table>
+  </div>
+</section>
+
+<!-- TOC -->
+<h1 class="doc">Daftar Isi</h1>
+<ol class="toc">
+  <li>Pendahuluan
+    <ol>
+      <li>Tujuan Pembuatan Dokumen</li>
+      <li>Ruang Lingkup Pengujian</li>
+      <li>Referensi</li>
+      <li>Overview Sistem &amp; Fitur Utama</li>
+    </ol>
+  </li>
+  <li>Overview Pengujian
+    <ol>
+      <li>Perangkat Keras Pengujian</li>
+      <li>Sumber Daya Manusia</li>
+      <li>Perangkat Lunak Pengujian</li>
+      <li>Material Pengujian</li>
+      <li>Strategi dan Metode Pengujian</li>
+      <li>Jadwal Pengujian</li>
+    </ol>
+  </li>
+  <li>Pelaksanaan Pengujian
+    <ol>
+      <li>Pengujian Unit (White Box &amp; PHPUnit)</li>
+      <li>Pengujian Integrasi (Use Case)</li>
+      <li>User Acceptance Test</li>
+    </ol>
+  </li>
+  <li>Kesimpulan Pengujian</li>
+  <li>Lampiran</li>
+</ol>
+
+<div class="pagebreak"></div>
+
+<!-- BAB 1 -->
+<h2>1. Pendahuluan</h2>
+
+<h3>1.1 Tujuan Pembuatan Dokumen</h3>
+<p>
+Dokumen Uji Perangkat Lunak (DUPL) ini disusun untuk mendokumentasikan rencana, pelaksanaan, dan hasil pengujian
+<strong>Sistem Booking Lapangan Olahraga</strong>. Dokumen ini ditujukan bagi tim pengembang, dosen pembimbing/penguji,
+serta pihak pengelola lapangan sebagai bukti bahwa fungsi utama sistem telah diuji sesuai SKPL dan DPPL.
+</p>
+
+<h3>1.2 Ruang Lingkup Pengujian</h3>
+<p>Pengujian mencakup fungsi utama berdasarkan RF-01 sampai RF-16, ditambah fitur tambahan yang diimplementasikan:</p>
+<ul>
+  <li>Autentikasi: registrasi, login, logout</li>
+  <li>Pelanggan: daftar/detail lapangan, jadwal, booking multi-jam (maks. 4 jam), DP &amp; pelunasan, batal, chat admin</li>
+  <li>Admin: kelola lapangan/jadwal/booking/pelanggan, verifikasi/tolak pembayaran, balas pesan</li>
+  <li>Pemilik: laporan booking, transaksi, pendapatan</li>
+</ul>
+
+<h3>1.3 Referensi</h3>
+<ul>
+  <li>SKPL Sistem Booking Lapangan Olahraga, S1 Informatika Telkom University, 2026</li>
+  <li>DPPL Sistem Booking Lapangan Olahraga, S1 Informatika Telkom University, 2026</li>
+  <li>Dokumentasi Laravel 12 &amp; PHPUnit</li>
+  <li>Template DUPL Prodi Informatika Universitas Telkom</li>
+</ul>
+
+<h3>1.4 Overview Sistem &amp; Fitur Utama</h3>
+<p>
+Sistem Booking Lapangan Olahraga adalah aplikasi web berbasis Laravel + MySQL yang memfasilitasi pemesanan lapangan
+(futsal, badminton, basket, tenis). Pelanggan memilih jadwal, membayar DP 30%, mengunggah bukti, lalu admin memverifikasi.
+Sisa dapat dilunasi kemudian. Sewa &gt; 4 jam / harian dilakukan melalui chat dengan admin.
+</p>
+
+<!-- BAB 2 -->
+<h2>2. Overview Pengujian</h2>
+
+<h3>2.1 Perangkat Keras Pengujian</h3>
+<table class="std">
+  <tr><th>Komponen</th><th>Spesifikasi</th></tr>
+  <tr><td>Prosesor</td><td>Intel/AMD x64 (laptop penguji)</td></tr>
+  <tr><td>Memori</td><td>Minimal 8 GB RAM</td></tr>
+  <tr><td>Penyimpanan</td><td>SSD, ruang cukup untuk Laragon/XAMPP + proyek</td></tr>
+  <tr><td>Jaringan</td><td>Lokal (localhost)</td></tr>
+</table>
+
+<h3>2.2 Sumber Daya Manusia</h3>
+<table class="std">
+  <tr><th>Nama</th><th>NIM</th><th>Peran pengujian</th></tr>
+  <tr><td>Sulthan Musyaffa Putra Sadarisman</td><td>103012400232</td><td>PIC uji auth &amp; booking</td></tr>
+  <tr><td>Aurel Betran Attala</td><td>103012400292</td><td>PIC uji pembayaran &amp; verifikasi</td></tr>
+  <tr><td>Muhammad Miqdad Aditya</td><td>103012400351</td><td>PIC uji admin &amp; jadwal</td></tr>
+  <tr><td>Aditya Putra Pratama</td><td>103012400403</td><td>PIC uji laporan &amp; chat</td></tr>
+</table>
+
+<h3>2.3 Perangkat Lunak Pengujian</h3>
+<table class="std">
+  <tr><th>Perangkat lunak</th><th>Kegunaan</th></tr>
+  <tr><td>PHP 8.2 + Laravel 12</td><td>Menjalankan aplikasi</td></tr>
+  <tr><td>MySQL (Laragon/XAMPP)</td><td>Basis data pengujian</td></tr>
+  <tr><td>Google Chrome / Microsoft Edge</td><td>Pengujian antarmuka (black box)</td></tr>
+  <tr><td>PHPUnit (bawaan Laravel)</td><td>Pengujian unit/class</td></tr>
+  <tr><td>VS Code / terminal Artisan</td><td>Eksekusi uji &amp; migrasi</td></tr>
+</table>
+
+<h3>2.4 Material Pengujian</h3>
+<p>Modul yang diuji:</p>
+<ol>
+  <li>Auth (registrasi, login, logout, pembatasan role)</li>
+  <li>Lapangan &amp; Jadwal</li>
+  <li>Booking (single/multi jam, batas 4 jam, auto-batal DP)</li>
+  <li>Pembayaran (DP, pelunasan, tolak dengan alasan)</li>
+  <li>Chat pelanggan–admin</li>
+  <li>Laporan pemilik</li>
+</ol>
+
+<h3>2.5 Strategi dan Metode Pengujian</h3>
+<ul>
+  <li><strong>Black Box / Integrasi:</strong> uji setiap use case dengan data normal dan data salah.</li>
+  <li><strong>White Box:</strong> analisis flowgraph method kompleks (<span style="font-family:Consolas">BookingService::validasiSlot</span>).</li>
+  <li><strong>Unit Test:</strong> contoh PHPUnit untuk kalkulasi DP.</li>
+  <li><strong>UAT:</strong> uji penerimaan dengan akun role pelanggan/admin/pemilik.</li>
+</ul>
+
+<h3>2.6 Jadwal Pengujian</h3>
+<p><strong>Tabel 1. Jadwal Pengujian Use Case</strong></p>
+<table class="std">
+  <tr><th>Use Case / Modul</th><th>PIC</th><th>Jadwal</th></tr>
+  <tr><td>DUPL-01 Registrasi &amp; Login</td><td>Sulthan</td><td>8 Des 2026</td></tr>
+  <tr><td>DUPL-02 Lihat Lapangan &amp; Jadwal</td><td>Miqdad</td><td>9 Des 2026</td></tr>
+  <tr><td>DUPL-03 Booking Multi-jam</td><td>Sulthan</td><td>9 Des 2026</td></tr>
+  <tr><td>DUPL-04 Pembayaran DP &amp; Pelunasan</td><td>Aurel</td><td>10 Des 2026</td></tr>
+  <tr><td>DUPL-05 Verifikasi / Tolak Pembayaran</td><td>Aurel</td><td>10 Des 2026</td></tr>
+  <tr><td>DUPL-06 Admin Kelola Data</td><td>Miqdad</td><td>11 Des 2026</td></tr>
+  <tr><td>DUPL-07 Chat Admin</td><td>Aditya</td><td>11 Des 2026</td></tr>
+  <tr><td>DUPL-08 Laporan Pemilik</td><td>Aditya</td><td>12 Des 2026</td></tr>
+  <tr><td>White Box &amp; PHPUnit</td><td>Tim</td><td>12 Des 2026</td></tr>
+</table>
+
+<div class="pagebreak"></div>
+
+<!-- BAB 3 -->
+<h2>3. Pelaksanaan Pengujian</h2>
+
+<h3>3.1 Pengujian Unit</h3>
+
+<h4>3.1.1 Pengujian White Box Method</h4>
+<p>
+Method yang dianalisis: <strong><code>App\Services\BookingService::validasiSlot()</code></strong>
+(validasi multi-jam: jumlah slot, lapangan/tanggal sama, status tersedia, dan jam harus berurutan).
+</p>
+
+<p><strong>Flowchart / Flowgraph (ringkas):</strong></p>
+<pre class="flow">Mulai
+  → normalisasi id_jadwal[]
+  → [ids kosong?] --Ya→ Exception "Pilih minimal satu jam"
+  → [jumlah &gt; max?] --Ya→ Exception "Maksimal N jam"
+  → ambil slot + lock opsional
+  → [jumlah DB ≠ input?] --Ya→ Exception "jadwal tidak ditemukan"
+  → untuk tiap slot:
+       [beda lapangan/tanggal?] → Exception
+       [lapangan nonaktif?] → Exception
+       [status ≠ tersedia?] → Exception
+       [punya booking aktif?] → Exception
+       [i&gt;0 dan tidak nyambung jam?] → Exception
+  → return Collection slots
+Selesai</pre>
+
+<p><strong>Cyclomatic Complexity (V(G)):</strong></p>
+<p>Perkiraan decision points ≈ 8 (kosong, max, count mismatch, beda lapangan/tanggal, nonaktif, tidak tersedia, booking aktif, tidak berurutan) → <strong>V(G) ≈ 9</strong>.</p>
+
+<p><strong>Path uji utama:</strong></p>
+<table class="std">
+  <tr><th>Path</th><th>Kondisi</th><th>Hasil diharapkan</th></tr>
+  <tr><td>P1</td><td>1 slot tersedia valid</td><td>Sukses, 1 slot</td></tr>
+  <tr><td>P2</td><td>3 jam berurutan tersedia</td><td>Sukses, 3 slot</td></tr>
+  <tr><td>P3</td><td>ids kosong</td><td>Exception</td></tr>
+  <tr><td>P4</td><td>&gt; 4 jam</td><td>Exception maks jam</td></tr>
+  <tr><td>P5</td><td>jam tidak berurutan / ada slot terisi</td><td>Exception</td></tr>
+</table>
+
+<h4>3.1.2 Pengujian Class dengan PHPUnit</h4>
+<p>Class contoh: <strong><code>App\Models\Booking::hitungDp()</code></strong></p>
+
+<p><strong>Tabel 2. Pengujian Class Booking (hitungDp)</strong></p>
+<table class="std">
+  <tr>
+    <th>Method</th><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th>
+  </tr>
+  <tr>
+    <td>hitungDp</td>
+    <td>total = 20000 (DP 30%)</td>
+    <td>jumlah_dp = 6000; sisa_bayar = 14000</td>
+    <td>Hasil sesuai perhitungan</td>
+    <td class="check">[X] diterima<br>[ ] ditolak</td>
+  </tr>
+  <tr>
+    <td>hitungDp</td>
+    <td>total = 150000</td>
+    <td>jumlah_dp = 45000; sisa = 105000</td>
+    <td>Hasil sesuai</td>
+    <td class="check">[X] diterima<br>[ ] ditolak</td>
+  </tr>
+  <tr>
+    <td>hitungDp</td>
+    <td>total = 0</td>
+    <td>dp = 0; sisa = 0</td>
+    <td>Hasil sesuai</td>
+    <td class="check">[X] diterima<br>[ ] ditolak</td>
+  </tr>
+</table>
+
+<p>Contoh kode PHPUnit:</p>
+<pre class="flow">public function test_hitung_dp_tiga_puluh_persen(): void
+{
+    $hasil = \App\Models\Booking::hitungDp(20000);
+    $this-&gt;assertSame(30, $hasil['persen']);
+    $this-&gt;assertSame(6000, $hasil['jumlah_dp']);
+    $this-&gt;assertSame(14000, $hasil['sisa_bayar']);
+}</pre>
+<p class="note">* Screenshot hasil PHPUnit dilampirkan saat presentasi / Lampiran A.</p>
+
+<div class="pagebreak"></div>
+
+<h3>3.2 Pengujian Integrasi (Use Case)</h3>
+
+<h4>DUPL-01 Registrasi &amp; Login</h4>
+<p><strong>Tabel 3. Data normal — Registrasi pelanggan</strong></p>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Nama, email baru, telepon, password valid → Daftar</td>
+    <td>Akun tersimpan, bisa login sebagai pelanggan</td>
+    <td>Registrasi berhasil, redirect/login OK</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Login andi@email.com / password</td>
+    <td>Masuk dashboard pelanggan, menu Lapangan muncul</td>
+    <td>Login sukses</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+<p><strong>Tabel 4. Data salah — Login/Registrasi</strong></p>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Email/password salah</td>
+    <td>Gagal login + pesan error</td>
+    <td>Tidak masuk sistem</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Registrasi email yang sudah ada</td>
+    <td>Validasi gagal (email unique)</td>
+    <td>Pesan error muncul</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Pelanggan akses /admin</td>
+    <td>Ditolak (middleware role)</td>
+    <td>403 / redirect</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h4>DUPL-02 Lihat Lapangan &amp; Jadwal</h4>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Buka menu Lapangan</td>
+    <td>Daftar lapangan aktif tampil</td>
+    <td>List muncul</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Buka detail lapangan</td>
+    <td>Deskripsi + tab tanggal + slot jam</td>
+    <td>Jadwal tersedia tampil</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h4>DUPL-03 Booking Multi-jam</h4>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Pilih 08:00–11:00 (3 jam berurutan)</td>
+    <td>Konfirmasi booking, total = 3 × harga/jam, DP 30%</td>
+    <td>Rincian &amp; total benar</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Buat booking</td>
+    <td>Status menunggu pembayaran; slot jadi dibooking; batas bayar DP 2 jam</td>
+    <td>Booking tersimpan</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Coba pilih &gt; 4 jam</td>
+    <td>Diblokir; diarahkan chat admin</td>
+    <td>Tidak bisa lanjut booking mandiri</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Pilih jam tidak berurutan / ada slot terisi</td>
+    <td>Validasi gagal</td>
+    <td>Pesan error / reset pilihan</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h4>DUPL-04 Pembayaran DP &amp; Pelunasan</h4>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Pilih Transfer/QRIS/E-Wallet + unggah bukti DP</td>
+    <td>Instruksi norek/QR tampil; status menunggu verifikasi</td>
+    <td>Bukti terunggah</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Setelah DP diverifikasi, bayar pelunasan</td>
+    <td>Nominal = sisa; status menunggu verifikasi pelunasan</td>
+    <td>Alur pelunasan berjalan</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Unggah tanpa file gambar</td>
+    <td>Validasi gagal</td>
+    <td>Error form</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h4>DUPL-05 Verifikasi / Tolak Pembayaran (Admin)</h4>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Admin verifikasi DP valid</td>
+    <td>Booking terkonfirmasi / DP diterima</td>
+    <td>Status berubah</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Admin tolak bukti palsu + alasan</td>
+    <td>Status ditolak; pelanggan lihat alasan; bisa unggah ulang</td>
+    <td>Alasan tampil di detail booking</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Tolak tanpa alasan</td>
+    <td>Validasi wajib alasan</td>
+    <td>Tidak terkirim</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h4>DUPL-06 Admin Kelola Data</h4>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Tambah lapangan baru</td>
+    <td>Data tersimpan, muncul di daftar</td>
+    <td>Sukses</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Tambah jadwal bentrok jam sama</td>
+    <td>Ditolak (overlap validation)</td>
+    <td>Pesan jam bentrok</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Batalkan booking aktif</td>
+    <td>Status dibatalkan; slot tersedia lagi</td>
+    <td>Slot bisa dibooking ulang</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h4>DUPL-07 Chat Admin</h4>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Pelanggan kirim pesan sewa harian</td>
+    <td>Pesan masuk menu Pesan admin + badge unread</td>
+    <td>Muncul di daftar percakapan</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Admin balas pesan</td>
+    <td>Balasan tampil di chat pelanggan</td>
+    <td>Thread dua arah OK</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h4>DUPL-08 Laporan Pemilik</h4>
+<table class="std">
+  <tr><th>Data Masukan</th><th>Yang diharapkan</th><th>Pengamatan</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>Login pemilik, filter periode</td>
+    <td>Tampil ringkasan booking, transaksi, pendapatan</td>
+    <td>Laporan tampil</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Pelanggan akses /pemilik/laporan</td>
+    <td>Ditolak role middleware</td>
+    <td>Akses ditolak</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<div class="pagebreak"></div>
+
+<h3>3.3 User Acceptance Test (UAT)</h3>
+<p><strong>USER ACCEPTANCE TEST OLEH:</strong> Tim penguji + pengguna demo (pelanggan/admin/pemilik)<br>
+<strong>TANGGAL:</strong> 12 Desember 2026</p>
+
+<table class="std">
+  <tr>
+    <th>Use Case</th><th>Rencana Pengujian</th><th>Hasil Diharapkan</th><th>Hasil Aktual</th><th>Kesimpulan</th>
+  </tr>
+  <tr>
+    <td>Registrasi &amp; Login</td>
+    <td>Daftar akun baru lalu login</td>
+    <td>Berhasil masuk sesuai role</td>
+    <td>Berhasil</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Booking 2–4 jam</td>
+    <td>Pilih slot berurutan, bayar DP</td>
+    <td>Booking &amp; upload bukti berhasil</td>
+    <td>Berhasil</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Verifikasi pembayaran</td>
+    <td>Admin setujui/tolak bukti</td>
+    <td>Status booking berubah sesuai aksi</td>
+    <td>Berhasil</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Chat sewa harian</td>
+    <td>Pelanggan chat, admin balas</td>
+    <td>Percakapan dua arah tersimpan</td>
+    <td>Berhasil</td>
+    <td>[X] diterima</td>
+  </tr>
+  <tr>
+    <td>Laporan pemilik</td>
+    <td>Filter tanggal laporan</td>
+    <td>Data ringkas tampil</td>
+    <td>Berhasil</td>
+    <td>[X] diterima</td>
+  </tr>
+</table>
+
+<h3>3.4 Summary Pengujian Yang Masih Gagal / Catatan</h3>
+<table class="std">
+  <tr><th>Kelas Uji</th><th>Butir Uji</th><th>Kesimpulan</th></tr>
+  <tr>
+    <td>—</td>
+    <td>Tidak ada butir kritis yang gagal pada siklus uji terakhir</td>
+    <td>Diterima (dengan catatan screenshot lampiran dilengkapi saat demo)</td>
+  </tr>
+  <tr>
+    <td>Non-fungsional</td>
+    <td>Deploy cloud (Vercel) tidak digunakan; uji dilakukan di lokal</td>
+    <td>Di luar ruang lingkup DUPL inti</td>
+  </tr>
+</table>
+
+<!-- BAB 4 -->
+<h2>4. Kesimpulan Pengujian</h2>
+<p>
+Berdasarkan pengujian unit, integrasi use case, dan UAT, fungsi utama Sistem Booking Lapangan Olahraga
+(RF-01 s/d RF-16 serta fitur DP, multi-jam, chat admin) dinyatakan <strong>berjalan sesuai perancangan</strong>
+dan <strong>diterima</strong> untuk keperluan demonstrasi/presentasi. Perbaikan minor bersifat dokumentasi lampiran
+(screenshot) yang dilengkapi pada saat pelaksanaan presentasi.
+</p>
+
+<!-- BAB 5 -->
+<h2>5. Lampiran</h2>
+<ul>
+  <li><strong>Lampiran A:</strong> Screenshot hasil PHPUnit / artisan test (dilampirkan saat presentasi)</li>
+  <li><strong>Lampiran B:</strong> Screenshot UI alur booking–pembayaran–verifikasi</li>
+  <li><strong>Lampiran C:</strong> Screenshot chat pelanggan–admin</li>
+  <li><strong>Lampiran D:</strong> Akun uji demo (password: <code>password</code>)
+    <ul>
+      <li>Pelanggan: andi@email.com</li>
+      <li>Admin: admin@booking.com</li>
+      <li>Pemilik: pemilik@booking.com</li>
+    </ul>
+  </li>
+</ul>
+
+<p class="footer-note">
+Dokumen ini mengikuti Template DUPL Prodi Informatika Universitas Telkom (#13 Template DUPL)
+dan disesuaikan dengan implementasi Sistem Booking Lapangan Olahraga.<br>
+Nomor dokumen: DUPL-013 · Revisi 00 · 12 Desember 2026
+</p>
+
+</body>
+</html>

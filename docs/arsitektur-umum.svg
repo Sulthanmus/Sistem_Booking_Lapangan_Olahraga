@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="980" viewBox="0 0 1600 980">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<defs>
+  <marker id="arrow" markerWidth="11" markerHeight="8" refX="10" refY="4" orient="auto">
+    <path d="M0,0 L11,4 L0,8 Z" fill="#1a2b22"/>
+  </marker>
+</defs>
+<text x="800" y="36" text-anchor="middle" font-family="Segoe UI, Arial" font-size="22" font-weight="700" fill="#15241c">Gambar 2.1 Arsitektur Umum Sistem</text>
+<text x="800" y="58" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" fill="#5d6f66">Sistem Booking Lapangan Olahraga · arsitektur client-server</text>
+<rect x="40" y="74" width="1520" height="70" rx="8" fill="#f4f7f5" stroke="#c5d4cb"/>
+<text x="58" y="96" font-family="Segoe UI, Arial" font-size="12" font-weight="700" fill="#1f7a4d">LEGENDA</text>
+<rect x="58" y="106" width="28" height="22" rx="4" fill="#eef8f1" stroke="#1f7a4d"/>
+<text x="94" y="122" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Sisi klien</text>
+<rect x="190" y="106" width="28" height="22" rx="4" fill="#eef3f8" stroke="#2f5d8a"/>
+<text x="226" y="122" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Sisi server</text>
+<rect x="330" y="106" width="28" height="22" rx="4" fill="#fff7ed" stroke="#b45309"/>
+<text x="366" y="122" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Penyimpanan data</text>
+<line x1="530" y1="117" x2="590" y2="117" stroke="#1a2b22" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="600" y="122" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Alur permintaan / data</text>
+<text x="820" y="122" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Panah bolak-balik = request dari browser dan response halaman web</text>
+<g transform="translate(120,250)">
+      <circle cx="0" cy="-28" r="12" fill="none" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="-16" x2="0" y2="16" stroke="#15241c" stroke-width="2"/>
+      <line x1="-16" y1="-2" x2="16" y2="-2" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="16" x2="-12" y2="36" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="16" x2="12" y2="36" stroke="#15241c" stroke-width="2"/>
+      <text x="0" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#15241c">Pelanggan</text>
+    </g>
+<g transform="translate(120,430)">
+      <circle cx="0" cy="-28" r="12" fill="none" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="-16" x2="0" y2="16" stroke="#15241c" stroke-width="2"/>
+      <line x1="-16" y1="-2" x2="16" y2="-2" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="16" x2="-12" y2="36" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="16" x2="12" y2="36" stroke="#15241c" stroke-width="2"/>
+      <text x="0" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#15241c">Admin</text>
+    </g>
+<g transform="translate(120,610)">
+      <circle cx="0" cy="-28" r="12" fill="none" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="-16" x2="0" y2="16" stroke="#15241c" stroke-width="2"/>
+      <line x1="-16" y1="-2" x2="16" y2="-2" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="16" x2="-12" y2="36" stroke="#15241c" stroke-width="2"/>
+      <line x1="0" y1="16" x2="12" y2="36" stroke="#15241c" stroke-width="2"/>
+      <text x="0" y="56" text-anchor="middle" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#15241c">Pemilik/Pengelola</text>
+    </g>
+<rect x="280" y="300" width="280" height="220" rx="10" fill="#eef8f1" stroke="#1f7a4d" stroke-width="2"/><text x="420" y="328" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#15241c">Browser (Klien)</text><text x="420" y="352" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Chrome / Edge / Firefox</text><text x="420" y="370" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Menampilkan halaman web</text><text x="420" y="388" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Form login, booking,</text><text x="420" y="406" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">pembayaran, chat, laporan</text><text x="420" y="424" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Mengirim request HTTP</text>
+<rect x="680" y="190" width="420" height="520" rx="12" fill="#f8fbfe" stroke="#2f5d8a" stroke-width="2"/>
+<text x="890" y="220" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#2f5d8a">Web Server + Laravel (MVC)</text>
+<text x="890" y="242" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#5d6f66">Apache / Nginx · PHP 8.2 · Laravel 12</text>
+<rect x="710" y="270" width="360" height="90" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="2"/><text x="890" y="298" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#15241c">Routes + Middleware</text><text x="890" y="322" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Cek login, role, dan CSRF</text><text x="890" y="340" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Mengarahkan request ke controller</text>
+<rect x="710" y="380" width="360" height="100" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="2"/><text x="890" y="408" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#15241c">Controller</text><text x="890" y="432" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Memproses booking, pembayaran,</text><text x="890" y="450" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">chat, kelola data, dan laporan</text>
+<rect x="710" y="500" width="170" height="90" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="2"/><text x="795" y="528" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#15241c">Model</text><text x="795" y="552" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Eloquent ORM</text><text x="795" y="570" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Akses data</text>
+<rect x="900" y="500" width="170" height="90" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="2"/><text x="985" y="528" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#15241c">View</text><text x="985" y="552" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Blade template</text><text x="985" y="570" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Tampilan HTML</text>
+<rect x="710" y="610" width="360" height="74" rx="10" fill="#eef3f8" stroke="#2f5d8a" stroke-width="2"/><text x="890" y="638" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#15241c">Storage</text><text x="890" y="662" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Foto lapangan &amp; bukti pembayaran</text>
+<ellipse cx="1320" cy="300" rx="150" ry="28" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+<rect x="1170" y="300" width="300" height="250" fill="#fff7ed" stroke="none"/>
+<line x1="1170" y1="300" x2="1170" y2="550" stroke="#b45309" stroke-width="2"/>
+<line x1="1470" y1="300" x2="1470" y2="550" stroke="#b45309" stroke-width="2"/>
+<ellipse cx="1320" cy="550" rx="150" ry="28" fill="#ffedd5" stroke="#b45309" stroke-width="2"/>
+<ellipse cx="1320" cy="300" rx="150" ry="28" fill="#fff7ed" stroke="#b45309" stroke-width="2"/>
+<text x="1320" y="360" text-anchor="middle" font-family="Segoe UI, Arial" font-size="16" font-weight="700" fill="#9a3412">MySQL</text>
+<text x="1320" y="386" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Basis data sistem</text>
+<text x="1320" y="418" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">users, lapangan, jadwal</text>
+<text x="1320" y="440" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">booking, booking_jadwal</text>
+<text x="1320" y="462" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">pembayaran</text>
+<text x="1320" y="484" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">percakapan, pesan</text>
+<rect x="1170" y="640" width="300" height="110" rx="10" fill="#fff5f5" stroke="#b42318" stroke-width="2"/><text x="1320" y="668" text-anchor="middle" font-family="Segoe UI, Arial" font-size="15" font-weight="700" fill="#15241c">Pembayaran di luar sistem</text><text x="1320" y="692" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Transfer bank / QRIS</text><text x="1320" y="710" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Pelanggan unggah bukti</text><text x="1320" y="728" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#33443b">Admin memverifikasi di sistem</text>
+<line x1="150" y1="250" x2="278" y2="360" stroke="#1a2b22" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="150" y1="430" x2="278" y2="410" stroke="#1a2b22" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="150" y1="610" x2="278" y2="470" stroke="#1a2b22" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="560" y1="390" x2="678" y2="390" stroke="#1a2b22" stroke-width="2.2" marker-end="url(#arrow)"/>
+<line x1="678" y1="430" x2="560" y2="430" stroke="#1a2b22" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="619" y="378" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1f4d36">HTTP request</text>
+<text x="619" y="452" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1f4d36">HTML response</text>
+<line x1="890" y1="360" x2="890" y2="378" stroke="#1a2b22" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="820" y1="480" x2="795" y2="498" stroke="#1a2b22" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="960" y1="480" x2="985" y2="498" stroke="#1a2b22" stroke-width="1.8" marker-end="url(#arrow)"/>
+<line x1="1100" y1="430" x2="1168" y2="430" stroke="#1a2b22" stroke-width="2.2" marker-end="url(#arrow)"/>
+<text x="1134" y="418" text-anchor="middle" font-family="Segoe UI, Arial" font-size="11" font-weight="700" fill="#1f4d36">SQL</text>
+<rect x="40" y="800" width="1520" height="140" rx="10" fill="#f8faf9" stroke="#c5d4cb"/>
+<text x="58" y="826" font-family="Segoe UI, Arial" font-size="13" font-weight="700" fill="#1f7a4d">ALUR SINGKAT</text>
+<text x="58" y="856" font-family="Segoe UI, Arial" font-size="13" fill="#15241c">1. Pengguna membuka sistem lewat browser.</text>
+<text x="58" y="880" font-family="Segoe UI, Arial" font-size="13" fill="#15241c">2. Browser mengirim request ke web server Laravel.</text>
+<text x="58" y="904" font-family="Segoe UI, Arial" font-size="13" fill="#15241c">3. Laravel mengecek login/role, lalu controller memproses fitur.</text>
+<text x="820" y="856" font-family="Segoe UI, Arial" font-size="13" fill="#15241c">4. Model membaca atau menyimpan data di MySQL.</text>
+<text x="820" y="880" font-family="Segoe UI, Arial" font-size="13" fill="#15241c">5. View Blade menyusun halaman, lalu dikirim kembali ke browser.</text>
+<text x="820" y="904" font-family="Segoe UI, Arial" font-size="13" fill="#15241c">6. Bukti bayar dan foto lapangan disimpan di storage server.</text>
+</svg>

@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="920" viewBox="0 0 1200 920">
+  <defs>
+    <style>
+      .title { font: 700 20px "Segoe UI", Arial, sans-serif; fill: #15241c; }
+      .subtitle { font: 12px "Segoe UI", Arial, sans-serif; fill: #5d6f66; }
+      .actor { font: 600 13px "Segoe UI", Arial, sans-serif; fill: #15241c; }
+      .uc { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #15241c; }
+      .sys { font: 700 14px "Segoe UI", Arial, sans-serif; fill: #1f7a4d; }
+      .note { font: 10px "Segoe UI", Arial, sans-serif; fill: #5d6f66; }
+      .line { stroke: #33443b; stroke-width: 1.4; fill: none; }
+      .box { fill: #ffffff; stroke: #1f7a4d; stroke-width: 2; stroke-dasharray: 7 5; }
+      .ellipse { fill: #eef8f1; stroke: #1f7a4d; stroke-width: 1.5; }
+      .actor-stroke { fill: none; stroke: #15241c; stroke-width: 2; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="920" fill="#f7faf8"/>
+  <text class="title" x="600" y="36" text-anchor="middle">Use Case Diagram — Sistem Booking Lapangan Olahraga</text>
+  <text class="subtitle" x="600" y="56" text-anchor="middle">SKPL · Aktor: Pelanggan, Admin, Pemilik/Pengelola</text>
+
+  <!-- System boundary -->
+  <rect class="box" x="250" y="80" width="700" height="800" rx="8"/>
+  <text class="sys" x="600" y="105" text-anchor="middle">Sistem Booking Lapangan Olahraga</text>
+
+  <!-- Actor: Pelanggan -->
+  <g transform="translate(90,430)">
+    <circle class="actor-stroke" cx="0" cy="-28" r="12"/>
+    <line class="actor-stroke" x1="0" y1="-16" x2="0" y2="18"/>
+    <line class="actor-stroke" x1="-18" y1="-2" x2="18" y2="-2"/>
+    <line class="actor-stroke" x1="0" y1="18" x2="-14" y2="40"/>
+    <line class="actor-stroke" x1="0" y1="18" x2="14" y2="40"/>
+    <text class="actor" x="0" y="62" text-anchor="middle">Pelanggan</text>
+  </g>
+
+  <!-- Actor: Admin -->
+  <g transform="translate(1110,300)">
+    <circle class="actor-stroke" cx="0" cy="-28" r="12"/>
+    <line class="actor-stroke" x1="0" y1="-16" x2="0" y2="18"/>
+    <line class="actor-stroke" x1="-18" y1="-2" x2="18" y2="-2"/>
+    <line class="actor-stroke" x1="0" y1="18" x2="-14" y2="40"/>
+    <line class="actor-stroke" x1="0" y1="18" x2="14" y2="40"/>
+    <text class="actor" x="0" y="62" text-anchor="middle">Admin</text>
+  </g>
+
+  <!-- Actor: Pemilik -->
+  <g transform="translate(1110,700)">
+    <circle class="actor-stroke" cx="0" cy="-28" r="12"/>
+    <line class="actor-stroke" x1="0" y1="-16" x2="0" y2="18"/>
+    <line class="actor-stroke" x1="-18" y1="-2" x2="18" y2="-2"/>
+    <line class="actor-stroke" x1="0" y1="18" x2="-14" y2="40"/>
+    <line class="actor-stroke" x1="0" y1="18" x2="14" y2="40"/>
+    <text class="actor" x="0" y="62" text-anchor="middle">Pemilik/</text>
+    <text class="actor" x="0" y="78" text-anchor="middle">Pengelola</text>
+  </g>
+
+  <!-- Shared Login -->
+  <ellipse class="ellipse" cx="600" cy="145" rx="78" ry="26"/>
+  <text class="uc" x="600" y="149" text-anchor="middle">Login (RF-02)</text>
+
+  <!-- Pelanggan use cases (left column inside system) -->
+  <ellipse class="ellipse" cx="420" cy="210" rx="95" ry="24"/>
+  <text class="uc" x="420" y="214" text-anchor="middle">Registrasi (RF-01)</text>
+
+  <ellipse class="ellipse" cx="420" cy="270" rx="110" ry="24"/>
+  <text class="uc" x="420" y="274" text-anchor="middle">Lihat Daftar Lapangan (RF-03)</text>
+
+  <ellipse class="ellipse" cx="420" cy="330" rx="105" ry="24"/>
+  <text class="uc" x="420" y="334" text-anchor="middle">Lihat Detail Lapangan (RF-04)</text>
+
+  <ellipse class="ellipse" cx="420" cy="390" rx="90" ry="24"/>
+  <text class="uc" x="420" y="394" text-anchor="middle">Lihat Jadwal (RF-05)</text>
+
+  <ellipse class="ellipse" cx="420" cy="450" rx="95" ry="24"/>
+  <text class="uc" x="420" y="454" text-anchor="middle">Buat Booking (RF-06)</text>
+
+  <ellipse class="ellipse" cx="420" cy="510" rx="105" ry="24"/>
+  <text class="uc" x="420" y="514" text-anchor="middle">Pembayaran DP/Lunas (RF-07)</text>
+
+  <ellipse class="ellipse" cx="420" cy="570" rx="100" ry="24"/>
+  <text class="uc" x="420" y="574" text-anchor="middle">Lihat Status Booking (RF-08)</text>
+
+  <ellipse class="ellipse" cx="420" cy="630" rx="100" ry="24"/>
+  <text class="uc" x="420" y="634" text-anchor="middle">Lihat Riwayat Booking (RF-09)</text>
+
+  <ellipse class="ellipse" cx="420" cy="690" rx="100" ry="24"/>
+  <text class="uc" x="420" y="694" text-anchor="middle">Batalkan Booking (RF-10)</text>
+
+  <ellipse class="ellipse" cx="420" cy="760" rx="100" ry="24"/>
+  <text class="uc" x="420" y="764" text-anchor="middle">Chat Admin (sewa &gt;4 jam)</text>
+
+  <!-- Admin use cases -->
+  <ellipse class="ellipse" cx="760" cy="230" rx="100" ry="24"/>
+  <text class="uc" x="760" y="234" text-anchor="middle">Kelola Lapangan (RF-11)</text>
+
+  <ellipse class="ellipse" cx="760" cy="300" rx="90" ry="24"/>
+  <text class="uc" x="760" y="304" text-anchor="middle">Kelola Jadwal (RF-12)</text>
+
+  <ellipse class="ellipse" cx="760" cy="370" rx="95" ry="24"/>
+  <text class="uc" x="760" y="374" text-anchor="middle">Kelola Booking (RF-13)</text>
+
+  <ellipse class="ellipse" cx="760" cy="440" rx="110" ry="24"/>
+  <text class="uc" x="760" y="444" text-anchor="middle">Verifikasi Pembayaran (RF-14)</text>
+
+  <ellipse class="ellipse" cx="760" cy="510" rx="100" ry="24"/>
+  <text class="uc" x="760" y="514" text-anchor="middle">Kelola Pelanggan (RF-15)</text>
+
+  <ellipse class="ellipse" cx="760" cy="580" rx="95" ry="24"/>
+  <text class="uc" x="760" y="584" text-anchor="middle">Balas Pesan Pelanggan</text>
+
+  <!-- Pemilik use cases -->
+  <ellipse class="ellipse" cx="760" cy="680" rx="110" ry="24"/>
+  <text class="uc" x="760" y="684" text-anchor="middle">Lihat Laporan Booking (RF-16)</text>
+
+  <ellipse class="ellipse" cx="760" cy="750" rx="105" ry="24"/>
+  <text class="uc" x="760" y="754" text-anchor="middle">Lihat Laporan Transaksi</text>
+
+  <ellipse class="ellipse" cx="760" cy="820" rx="110" ry="24"/>
+  <text class="uc" x="760" y="824" text-anchor="middle">Lihat Laporan Pendapatan</text>
+
+  <!-- Associations Pelanggan -->
+  <line class="line" x1="108" y1="430" x2="325" y2="210"/>
+  <line class="line" x1="108" y1="430" x2="522" y2="145"/>
+  <line class="line" x1="108" y1="430" x2="310" y2="270"/>
+  <line class="line" x1="108" y1="430" x2="315" y2="330"/>
+  <line class="line" x1="108" y1="430" x2="330" y2="390"/>
+  <line class="line" x1="108" y1="430" x2="325" y2="450"/>
+  <line class="line" x1="108" y1="430" x2="315" y2="510"/>
+  <line class="line" x1="108" y1="430" x2="320" y2="570"/>
+  <line class="line" x1="108" y1="430" x2="320" y2="630"/>
+  <line class="line" x1="108" y1="430" x2="320" y2="690"/>
+  <line class="line" x1="108" y1="430" x2="320" y2="760"/>
+
+  <!-- Associations Admin -->
+  <line class="line" x1="1092" y1="300" x2="678" y2="145"/>
+  <line class="line" x1="1092" y1="300" x2="860" y2="230"/>
+  <line class="line" x1="1092" y1="300" x2="850" y2="300"/>
+  <line class="line" x1="1092" y1="300" x2="855" y2="370"/>
+  <line class="line" x1="1092" y1="300" x2="870" y2="440"/>
+  <line class="line" x1="1092" y1="300" x2="860" y2="510"/>
+  <line class="line" x1="1092" y1="300" x2="855" y2="580"/>
+
+  <!-- Associations Pemilik -->
+  <line class="line" x1="1092" y1="700" x2="678" y2="145"/>
+  <line class="line" x1="1092" y1="700" x2="870" y2="680"/>
+  <line class="line" x1="1092" y1="700" x2="865" y2="750"/>
+  <line class="line" x1="1092" y1="700" x2="870" y2="820"/>
+
+  <text class="note" x="600" y="905" text-anchor="middle">Catatan: Login digunakan bersama oleh semua aktor. Chat Admin untuk sewa &gt; 4 jam / harian.</text>
+</svg>

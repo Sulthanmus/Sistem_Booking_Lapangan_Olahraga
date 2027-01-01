@@ -107,38 +107,20 @@ class DatabaseSeeder extends Seeder
             $createdLapangan[] = Lapangan::create($data);
         }
 
-        $aktif = collect($createdLapangan)->where('status', 'aktif')->values();
-        $slots = [
-            ['08:00', '09:00'],
-            ['09:00', '10:00'],
-            ['10:00', '11:00'],
-            ['16:00', '17:00'],
-            ['17:00', '18:00'],
-            ['18:00', '19:00'],
-            ['19:00', '20:00'],
-            ['20:00', '21:00'],
-        ];
+        $this->call(JadwalSeeder::class);
 
-        $dates = ['2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06', '2026-11-07'];
-        $jadwalList = [];
-
-        foreach ($aktif as $lapangan) {
-            foreach ($dates as $date) {
-                foreach (array_slice($slots, 0, 5) as [$mulai, $selesai]) {
-                    $jadwalList[] = Jadwal::create([
-                        'id_lapangan' => $lapangan->id_lapangan,
-                        'tanggal' => $date,
-                        'jam_mulai' => $mulai,
-                        'jam_selesai' => $selesai,
-                        'status' => 'tersedia',
-                    ]);
-                }
-            }
-        }
+        $jadwalList = Jadwal::where('status', 'tersedia')
+            ->orderBy('tanggal')
+            ->orderBy('jam_mulai')
+            ->get()
+            ->all();
 
         // Sample booking + payment for demo
         $jadwalBooked = $jadwalList[0];
         $jadwalBooked->update(['status' => 'dibooking']);
+
+        $total1 = (float) $jadwalBooked->lapangan->harga_per_jam;
+        $dp1 = Booking::hitungDp($total1);
 
         $booking = Booking::create([
             'kode_booking' => 'BK261103DEMO',
@@ -146,14 +128,19 @@ class DatabaseSeeder extends Seeder
             'id_lapangan' => $jadwalBooked->id_lapangan,
             'id_jadwal' => $jadwalBooked->id_jadwal,
             'tanggal_booking' => now(),
-            'total_harga' => $jadwalBooked->lapangan->harga_per_jam,
+            'batas_bayar_dp' => now()->addHours(2),
+            'total_harga' => $total1,
+            'jumlah_dp' => $dp1['jumlah_dp'],
+            'sisa_bayar' => $dp1['sisa_bayar'],
             'status_booking' => 'menunggu_verifikasi',
         ]);
+        $booking->jadwals()->sync([$jadwalBooked->id_jadwal]);
 
         Pembayaran::create([
             'id_booking' => $booking->id_booking,
+            'jenis' => 'dp',
             'metode_pembayaran' => 'transfer_bank',
-            'jumlah' => $booking->total_harga,
+            'jumlah' => $dp1['jumlah_dp'],
             'tanggal_pembayaran' => now(),
             'bukti_pembayaran' => null,
             'status_pembayaran' => 'menunggu_verifikasi',
@@ -162,20 +149,28 @@ class DatabaseSeeder extends Seeder
         $jadwalConfirmed = $jadwalList[10];
         $jadwalConfirmed->update(['status' => 'dibooking']);
 
+        $total2 = (float) $jadwalConfirmed->lapangan->harga_per_jam;
+        $dp2 = Booking::hitungDp($total2);
+
         $booking2 = Booking::create([
             'kode_booking' => 'BK261104OK01',
             'id_user' => $siti->id,
             'id_lapangan' => $jadwalConfirmed->id_lapangan,
             'id_jadwal' => $jadwalConfirmed->id_jadwal,
             'tanggal_booking' => now()->subDay(),
-            'total_harga' => $jadwalConfirmed->lapangan->harga_per_jam,
+            'batas_bayar_dp' => now()->subDay()->addHours(2),
+            'total_harga' => $total2,
+            'jumlah_dp' => $dp2['jumlah_dp'],
+            'sisa_bayar' => $dp2['sisa_bayar'],
             'status_booking' => 'terkonfirmasi',
         ]);
+        $booking2->jadwals()->sync([$jadwalConfirmed->id_jadwal]);
 
         Pembayaran::create([
             'id_booking' => $booking2->id_booking,
+            'jenis' => 'dp',
             'metode_pembayaran' => 'qris',
-            'jumlah' => $booking2->total_harga,
+            'jumlah' => $dp2['jumlah_dp'],
             'tanggal_pembayaran' => now()->subDay(),
             'bukti_pembayaran' => null,
             'status_pembayaran' => 'diverifikasi',

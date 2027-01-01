@@ -12,7 +12,7 @@
         <label>Status
             <select name="status" onchange="this.form.submit()">
                 <option value="">Semua</option>
-                @foreach(['menunggu_pembayaran','menunggu_verifikasi','terkonfirmasi','dibatalkan'] as $status)
+                @foreach(['menunggu_pembayaran','menunggu_verifikasi','terkonfirmasi','lunas','dibatalkan'] as $status)
                     <option value="{{ $status }}" @selected(request('status')===$status)>{{ str_replace('_',' ', $status) }}</option>
                 @endforeach
             </select>
@@ -39,13 +39,13 @@
                     <td>{{ $booking->user->nama }}</td>
                     <td>
                         {{ $booking->lapangan->nama_lapangan }}<br>
-                        <span class="muted">{{ $booking->jadwal->tanggal->format('d/m/Y') }} {{ substr($booking->jadwal->jam_mulai,0,5) }}–{{ substr($booking->jadwal->jam_selesai,0,5) }}</span>
+                        <span class="muted">{{ $booking->labelWaktu() }}</span>
                     </td>
                     <td>Rp {{ number_format($booking->total_harga, 0, ',', '.') }}</td>
                     <td>{{ str_replace('_',' ', $booking->status_booking) }}</td>
                     <td class="actions">
-                        @if($booking->dapatDibatalkan())
-                            <form method="POST" action="{{ route('admin.booking.cancel', $booking) }}" onsubmit="return confirm('Batalkan booking?')">
+                        @if($booking->dapatDibatalkan(auth()->user()))
+                            <form method="POST" action="{{ route('admin.booking.cancel', $booking) }}" onsubmit="return confirm('Batalkan booking? Slot akan dibuka lagi.')">
                                 @csrf
                                 <button class="btn btn-sm btn-danger" type="submit">Batalkan</button>
                             </form>

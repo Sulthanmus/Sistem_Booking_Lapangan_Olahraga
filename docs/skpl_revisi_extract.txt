@@ -1,0 +1,1961 @@
+﻿SPESIFIKASI KEBUTUHAN PERANGKAT LUNAK (SKPL)
+SISTEM BOOKING LAPANGAN OLAHRAGA
+
+Sulthan Musyaffa Putra Sadarisman — 103012400232
+Aurel Betran Attala — 103012400292
+Muhammad Miqdad Aditya — 103012400351
+Aditya Putra Pratama — 103012400403
+S1 Informatika
+Fakultas Informatika — Telkom University
+2026
+
+DAFTAR ISI
+
+
+
+BAB 1  PENDAHULUAN
+1.1  Tujuan Penulisan Dokumen
+Dokumen Spesifikasi Kebutuhan Perangkat Lunak (SKPL) ini disusun untuk mendeskripsikan kebutuhan perangkat lunak Sistem Booking Lapangan Olahraga secara lengkap, terstruktur, dan dapat ditelusuri. Dokumen ini menjadi acuan bersama bagi pihak-pihak yang terlibat dalam pengembangan sistem.
+Secara khusus, dokumen ini bertujuan untuk:
+menjabarkan gambaran umum sistem, pengguna, dan lingkungan tempat sistem dijalankan;
+mendefinisikan kebutuhan fungsional dan non-fungsional sistem beserta kodenya agar dapat ditelusuri pada tahap perancangan dan pengujian;
+memodelkan interaksi antara aktor dan sistem melalui use case diagram, use case scenario, dan activity diagram;
+memodelkan struktur data dan hubungan antarkelas melalui class diagram; serta
+menjadi dasar dalam proses perancangan, implementasi, dan pengujian sistem.
+Dokumen ini ditujukan bagi tim pengembang sebagai pedoman implementasi, dosen pembimbing sebagai bahan evaluasi, serta pihak pengelola lapangan olahraga sebagai bahan validasi kebutuhan.
+1.2  Lingkup Masalah
+1.2.1  Latar Belakang
+Pemesanan lapangan olahraga pada banyak tempat penyewaan masih dilakukan secara manual, misalnya melalui telepon, pesan singkat, atau datang langsung. Cara ini menimbulkan beberapa permasalahan, antara lain informasi jadwal yang tidak selalu mutakhir, risiko pemesanan ganda pada waktu yang sama, pencatatan pembayaran yang tersebar, serta kesulitan pengelola dalam merekap pemesanan dan pendapatan.
+Sistem Booking Lapangan Olahraga dirancang sebagai aplikasi berbasis web yang membantu proses pemesanan lapangan olahraga. Sistem ini memungkinkan pelanggan memperoleh informasi lapangan, melihat jadwal yang tersedia, melakukan booking, melakukan pembayaran, serta melihat status dan riwayat pemesanan. Bagi pengelola, sistem menyediakan fungsi pengelolaan data lapangan, jadwal, booking, pelanggan, dan pembayaran, serta informasi laporan. Dengan demikian, data lapangan, jadwal, booking, dan pembayaran dapat dikelola secara terstruktur dalam satu sistem.
+1.2.2  Lingkup Sistem
+Sistem mencakup fungsi-fungsi utama berikut:
+registrasi dan login pengguna;
+melihat daftar lapangan, detail lapangan, dan jadwal lapangan;
+membuat booking, melakukan pembayaran (DP atau lunas), melihat status booking, melihat riwayat booking, dan membatalkan booking;
+komunikasi antara pelanggan dan admin melalui chat untuk pemesanan dengan durasi sewa lebih dari 4 jam;
+pengelolaan data lapangan, jadwal, booking, dan pelanggan oleh admin, serta verifikasi pembayaran;
+penyajian laporan booking, laporan transaksi, dan laporan pendapatan bagi pemilik/pengelola.
+1.2.3  Batasan Lingkup
+Hal-hal berikut berada di luar lingkup pengembangan sistem pada dokumen ini:
+aplikasi mobile native (sistem hanya berbasis web);
+integrasi dengan layanan pembayaran otomatis (payment gateway); proses pembayaran dilakukan di luar sistem dan diverifikasi manual oleh admin melalui bukti pembayaran;
+pengembalian dana (refund) secara otomatis; dan
+pengelolaan keuangan lanjutan di luar laporan booking, transaksi, dan pendapatan.
+1.3  Definisi, Singkatan, dan Akronim
+Pada bagian ini disajikan daftar definisi, singkatan, dan akronim yang akan membantu dalam memahami konteks dan terminologi yang selanjutnya akan digunakan dalam dokumen ini. Adapun daftar definisi, singkatan, dan akronim yang akan digunakan dalam dokumen ini adalah sebagai berikut:
+SKPL: Spesifikasi Kebutuhan Perangkat Lunak, yaitu dokumen yang berisi spesifikasi kebutuhan fungsional dan non-fungsional dari sebuah sistem perangkat lunak.
+Sistem Booking Lapangan Olahraga: Aplikasi berbasis web yang berfungsi membantu pelanggan memesan lapangan olahraga, melakukan pembayaran, dan memantau pemesanan, serta membantu pengelola mengelola lapangan, jadwal, booking, pembayaran, dan laporan.
+Pelanggan: Pengguna yang mendaftar ke sistem untuk mencari lapangan dan melakukan pemesanan.
+Admin: Pengguna yang bertanggung jawab mengelola data lapangan, jadwal, booking, pelanggan, dan verifikasi pembayaran.
+Pemilik/Pengelola: Pengguna yang menggunakan sistem untuk melihat laporan booking, transaksi, dan pendapatan.
+Booking: Transaksi pemesanan lapangan oleh pelanggan pada jadwal tertentu.
+DP (Down Payment): Pembayaran sebagian dari total harga sebagai uang muka untuk mengamankan jadwal.
+Lunas: Pembayaran penuh atas total harga booking.
+Verifikasi Pembayaran: Proses pemeriksaan bukti pembayaran oleh admin untuk menyatakan pembayaran diterima atau ditolak.
+Chat Admin: Fitur komunikasi pelanggan dengan admin untuk pemesanan dengan durasi sewa lebih dari 4 jam.
+Use Case: Deskripsi fungsi sistem dari sudut pandang aktor.
+Use Case Diagram: Diagram UML yang menggambarkan hubungan antara aktor dan use case.
+Use Case Scenario: Uraian rinci interaksi aktor dan sistem pada suatu use case.
+Activity Diagram: Diagram UML yang menggambarkan alur aktivitas aktor dan sistem pada suatu proses.
+Class Diagram: Diagram UML yang menggambarkan kelas, atribut, operasi, dan hubungan antarkelas.
+UML: Unified Modeling Language, yaitu bahasa pemodelan standar untuk merancang perangkat lunak.
+RF: Requirement Fungsional, yaitu kebutuhan fungsional sistem.
+RNF: Requirement Non-Fungsional, yaitu kebutuhan non-fungsional sistem.
+CRUD: Create, Read, Update, Delete, yaitu operasi dasar pengelolaan data.
+MySQL: Sistem manajemen basis data relasional yang digunakan untuk menyimpan data sistem.
+Laravel: Framework PHP yang digunakan untuk membangun aplikasi web dengan pola Model-View-Controller (MVC).
+1.4  Gambaran Umum Dokumen
+Dokumen ini terdiri dari empat bab. Bab 1 Pendahuluan menjelaskan tujuan dokumen, lingkup masalah, serta definisi, singkatan, dan akronim. Bab 2 Deskripsi Global Perangkat Lunak menjelaskan perspektif produk, fungsi produk, serta profil dan kelas pengguna. Bab 3 Deskripsi Rinci Perangkat Lunak memuat kebutuhan fungsional dan non-fungsional, use case diagram, use case scenario, activity diagram, class diagram, kebutuhan data, serta antarmuka. Bab 4 Penutup berisi kesimpulan dokumen. Lampiran memuat matriks keterlacakan kebutuhan.
+BAB 2  DESKRIPSI GLOBAL PERANGKAT LUNAK
+2.1  Perspektif Produk
+Sistem Booking Lapangan Olahraga merupakan produk perangkat lunak baru yang berdiri sendiri (stand-alone) berbasis web. Sistem diakses melalui peramban (browser) oleh tiga jenis pengguna, yaitu pelanggan, admin, dan pemilik/pengelola, masing-masing dengan hak akses yang berbeda.
+Sistem menggunakan arsitektur client-server. Pengguna berinteraksi melalui antarmuka web pada sisi klien, permintaan diproses oleh aplikasi web berbasis framework Laravel pada sisi server, dan seluruh data disimpan pada basis data MySQL. Pembayaran dilakukan pelanggan di luar sistem, kemudian bukti pembayaran diunggah ke sistem untuk diverifikasi oleh admin.
+[ Tempel gambar arsitektur umum sistem (browser – web server Laravel – basis data MySQL) di sini ]
+Gambar 2.1 Arsitektur Umum Sistem
+2.2  Fungsi Produk
+Fungsi utama sistem dikelompokkan berdasarkan aktor sebagaimana ditunjukkan pada Tabel 2.1.
+Tabel 2.1 Ringkasan Fungsi Produk Berdasarkan Aktor
+Aktor
+Fungsi Utama
+Pelanggan
+Registrasi, login, melihat daftar dan detail lapangan, melihat jadwal, membuat booking, melakukan pembayaran DP/lunas, melihat status dan riwayat booking, membatalkan booking, serta chat dengan admin untuk sewa lebih dari 4 jam.
+Admin
+Login, mengelola lapangan, jadwal, booking, dan pelanggan, memverifikasi pembayaran, serta membalas pesan pelanggan.
+Pemilik/Pengelola
+Login serta melihat laporan booking, laporan transaksi, dan laporan pendapatan.
+2.3  Profil dan Kelas Pengguna
+Pengguna sistem memiliki karakteristik yang beragam, mulai dari masyarakat umum yang ingin menyewa lapangan hingga pihak pengelola yang mengatur operasional lapangan. Sistem dirancang sederhana agar dapat digunakan oleh pengguna dengan tingkat kemampuan teknis yang berbeda. Kelas pengguna pada sistem adalah sebagai berikut.
+2.3.1  Pelanggan
+Profil
+Masyarakat, mahasiswa, komunitas, atau tim olahraga yang ingin menyewa lapangan. Tidak dibutuhkan keahlian teknis khusus selain kemampuan menggunakan peramban web.
+Frekuensi Penggunaan
+Tidak tetap; digunakan setiap kali pelanggan membutuhkan lapangan.
+Hak Akses
+Registrasi, login, melihat lapangan, detail lapangan, dan jadwal, membuat booking, melakukan pembayaran, melihat status dan riwayat booking, membatalkan booking, serta chat admin untuk sewa lebih dari 4 jam. Pelanggan hanya dapat mengakses data booking miliknya sendiri.
+Prioritas
+Tinggi; pelanggan adalah pengguna utama sistem.
+
+2.3.2  Admin
+Profil
+Petugas operasional lapangan yang bertanggung jawab atas pengelolaan data sistem sehari-hari. Memahami proses bisnis penyewaan lapangan dan mampu mengoperasikan aplikasi web berbasis formulir.
+Frekuensi Penggunaan
+Tinggi; digunakan setiap hari kerja operasional.
+Hak Akses
+Login, mengelola data lapangan, jadwal, booking, dan pelanggan, memverifikasi pembayaran, serta membalas pesan pelanggan.
+Prioritas
+Tinggi; admin memastikan data dan transaksi tetap akurat.
+
+2.3.3  Pemilik/Pengelola
+Profil
+Pemilik usaha atau manajer yang memerlukan informasi ringkas untuk memantau kinerja usaha penyewaan lapangan.
+Frekuensi Penggunaan
+Berkala (harian, mingguan, atau bulanan) sesuai kebutuhan pemantauan.
+Hak Akses
+Login serta melihat laporan booking, laporan transaksi, dan laporan pendapatan. Tidak dapat mengubah data operasional.
+Prioritas
+Sedang; sebagai pengguna informasi laporan.
+
+2.3.4  Matriks Hak Akses
+Tabel 2.2 Matriks Hak Akses Pengguna
+Fungsi
+Pelanggan
+Admin
+Pemilik
+Registrasi
+✓
+-
+-
+Login
+✓
+✓
+✓
+Melihat daftar, detail lapangan, dan jadwal
+✓
+-
+-
+Membuat booking dan pembayaran
+✓
+-
+-
+Melihat status dan riwayat booking
+✓
+-
+-
+Membatalkan booking
+✓
+-
+-
+Chat admin (sewa > 4 jam)
+✓
+-
+-
+Kelola lapangan, jadwal, booking, pelanggan
+-
+✓
+-
+Verifikasi pembayaran
+-
+✓
+-
+Balas pesan pelanggan
+-
+✓
+-
+Melihat laporan booking, transaksi, pendapatan
+-
+-
+✓
+BAB 3  DESKRIPSI RINCI PERANGKAT LUNAK
+3.1  Deskripsi Kebutuhan
+3.1.1  Kebutuhan Fungsional
+Kebutuhan fungsional sistem dirangkum pada Tabel 3.1. Setiap kebutuhan dipetakan ke satu use case pada Gambar 3.1.
+Tabel 3.1 Daftar Kebutuhan Fungsional
+No
+Kode Requirement
+Deskripsi
+Nama Use Case
+Prioritas
+1
+RF-01
+Sistem memungkinkan calon pelanggan mendaftarkan akun baru.
+Use case: Registrasi
+Tinggi
+2
+RF-02
+Sistem memungkinkan pengguna (pelanggan, admin, pemilik/pengelola) masuk ke sistem dan diarahkan sesuai role.
+Use case: Login
+Tinggi
+3
+RF-03
+Sistem menampilkan daftar lapangan olahraga yang tersedia.
+Use case: Lihat Daftar Lapangan
+Tinggi
+4
+RF-04
+Sistem menampilkan informasi lengkap dari lapangan yang dipilih.
+Use case: Lihat Detail Lapangan
+Sedang
+5
+RF-05
+Sistem menampilkan jadwal dan ketersediaan lapangan pada tanggal tertentu.
+Use case: Lihat Jadwal
+Tinggi
+6
+RF-06
+Sistem memungkinkan pelanggan membuat booking pada jadwal yang tersedia dan menghitung total harga.
+Use case: Buat Booking
+Tinggi
+7
+RF-07
+Sistem memungkinkan pelanggan membayar booking (DP atau lunas) dengan mengunggah bukti pembayaran.
+Use case: Pembayaran DP/Lunas
+Tinggi
+8
+RF-08
+Sistem menampilkan status booking dan status pembayaran milik pelanggan.
+Use case: Lihat Status Booking
+Sedang
+9
+RF-09
+Sistem menampilkan riwayat booking milik pelanggan.
+Use case: Lihat Riwayat Booking
+Sedang
+10
+RF-10
+Sistem memungkinkan pelanggan membatalkan booking dan mengembalikan jadwal menjadi tersedia.
+Use case: Batalkan Booking
+Sedang
+11
+RF-11
+Sistem memungkinkan admin menambah, mengubah, menghapus, dan melihat data lapangan.
+Use case: Kelola Lapangan
+Tinggi
+12
+RF-12
+Sistem memungkinkan admin menambah, mengubah, menghapus, dan mengatur status jadwal.
+Use case: Kelola Jadwal
+Tinggi
+13
+RF-13
+Sistem memungkinkan admin melihat seluruh booking dan memperbarui status booking.
+Use case: Kelola Booking
+Tinggi
+14
+RF-14
+Sistem memungkinkan admin memeriksa bukti pembayaran dan menerima atau menolak pembayaran.
+Use case: Verifikasi Pembayaran
+Tinggi
+15
+RF-15
+Sistem memungkinkan admin melihat, mencari, mengubah, dan menghapus data pelanggan.
+Use case: Kelola Pelanggan
+Sedang
+16
+RF-16
+Sistem menampilkan laporan booking pada periode tertentu bagi pemilik/pengelola.
+Use case: Lihat Laporan Booking
+Sedang
+17
+RF-17
+Sistem menampilkan laporan transaksi pembayaran pada periode tertentu bagi pemilik/pengelola.
+Use case: Lihat Laporan Transaksi
+Sedang
+18
+RF-18
+Sistem menampilkan laporan pendapatan pada periode tertentu bagi pemilik/pengelola.
+Use case: Lihat Laporan Pendapatan
+Sedang
+19
+RF-19
+Sistem menyediakan chat antara pelanggan dan admin untuk booking dengan durasi sewa lebih dari 4 jam.
+Use case: Chat Admin
+Sedang
+20
+RF-20
+Sistem memungkinkan admin membaca dan membalas pesan pelanggan.
+Use case: Balas Pesan Pelanggan
+Sedang
+
+[CATATAN PENULIS — hapus setelah dicek: pada use case diagram, label RF-17 sampai RF-20 belum tertulis (Laporan Transaksi, Laporan Pendapatan, Chat Admin, Balas Pesan). Tambahkan kodenya di diagram agar konsisten dengan tabel ini.]
+3.1.2  Kebutuhan Non-Fungsional
+Tabel 3.2 Daftar Kebutuhan Non-Fungsional
+No
+Kode
+Kategori
+Deskripsi
+1
+RNF-01
+Keamanan
+Sistem menerapkan autentikasi (email dan password) dan menyimpan password dalam bentuk terenkripsi (hash).
+2
+RNF-02
+Keamanan
+Sistem membatasi akses fungsi berdasarkan role; pelanggan hanya dapat mengakses data booking miliknya sendiri.
+3
+RNF-03
+Keamanan
+Sistem memvalidasi seluruh input dan berkas unggahan (format dan ukuran) untuk mencegah data tidak valid.
+4
+RNF-04
+Kinerja
+Halaman dan proses utama (login, daftar lapangan, jadwal, booking) merespons secara wajar pada lingkungan pengembangan.
+5
+RNF-05
+Usability
+Antarmuka dibuat sederhana, konsisten, dan mudah digunakan oleh pengguna awam, termasuk menampilkan pesan kesalahan yang jelas.
+6
+RNF-06
+Reliabilitas
+Data booking dan pembayaran tersimpan secara konsisten; sistem mencegah dua booking aktif pada jadwal yang sama.
+7
+RNF-07
+Maintainability
+Kode dan struktur aplikasi dibuat modular (pola MVC Laravel) agar mudah dipelihara dan dikembangkan.
+8
+RNF-08
+Kompatibilitas
+Antarmuka dapat diakses pada peramban modern dan responsif pada layar komputer maupun ponsel.
+9
+RNF-09
+Integritas Data
+Relasi antardata (booking terhadap lapangan dan jadwal, pembayaran terhadap booking) dijaga melalui constraint pada basis data.
+3.2  Kebutuhan Antarmuka Eksternal
+3.2.1  Antarmuka Pengguna
+Sistem menyediakan antarmuka berbasis web yang dapat digunakan oleh pelanggan, admin, dan pemilik/pengelola sesuai hak akses masing-masing. Antarmuka memuat formulir, tabel data, tombol aksi, dan notifikasi. Rancangan antarmuka dibuat menggunakan Figma dan dilampirkan pada subbab 3.7.
+3.2.2  Antarmuka Perangkat Keras
+Sistem tidak membutuhkan perangkat keras khusus. Pengguna mengakses sistem melalui komputer, laptop, tablet, atau ponsel pintar yang terhubung ke jaringan.
+3.2.3  Antarmuka Perangkat Lunak
+Aplikasi web berinteraksi dengan basis data MySQL melalui lapisan akses data pada framework Laravel. Pengguna berinteraksi dengan aplikasi melalui peramban web.
+3.2.4  Antarmuka Komunikasi
+Komunikasi antara peramban dan server dilakukan melalui protokol HTTP/HTTPS. Pengunggahan bukti pembayaran dan foto lapangan dilakukan melalui formulir dengan metode unggah berkas.
+3.3  Use Case Diagram
+Use case diagram pada Gambar 3.1 menggambarkan interaksi tiga aktor, yaitu pelanggan, admin, dan pemilik/pengelola, dengan fungsi-fungsi pada sistem. Use case Login digunakan bersama oleh ketiga aktor.
+
+Gambar 3.1 Use Case Diagram Sistem Booking Lapangan Olahraga
+Penjelasan aktor pada use case diagram dirangkum pada Tabel 3.3.
+Tabel 3.3 Deskripsi Aktor
+Aktor
+Deskripsi
+Use Case
+Pelanggan
+Pengguna yang mencari lapangan dan melakukan pemesanan.
+UC-01 sampai UC-10, UC-19
+Admin
+Pengelola data dan transaksi sistem sehari-hari.
+UC-02, UC-11 sampai UC-15, UC-20
+Pemilik/Pengelola
+Pengguna informasi laporan usaha.
+UC-02, UC-16 sampai UC-18
+
+Daftar use case beserta aktor dan kebutuhan yang dipenuhinya dirangkum pada Tabel 3.4.
+Tabel 3.4 Daftar Use Case
+No
+Kode UC
+Nama Use Case
+Aktor
+Kebutuhan
+1
+UC-01
+Registrasi
+Pelanggan
+RF-01
+2
+UC-02
+Login
+Pelanggan, Admin, Pemilik/Pengelola
+RF-02
+3
+UC-03
+Lihat Daftar Lapangan
+Pelanggan
+RF-03
+4
+UC-04
+Lihat Detail Lapangan
+Pelanggan
+RF-04
+5
+UC-05
+Lihat Jadwal
+Pelanggan
+RF-05
+6
+UC-06
+Buat Booking
+Pelanggan
+RF-06
+7
+UC-07
+Pembayaran DP/Lunas
+Pelanggan
+RF-07
+8
+UC-08
+Lihat Status Booking
+Pelanggan
+RF-08
+9
+UC-09
+Lihat Riwayat Booking
+Pelanggan
+RF-09
+10
+UC-10
+Batalkan Booking
+Pelanggan
+RF-10
+11
+UC-11
+Kelola Lapangan
+Admin
+RF-11
+12
+UC-12
+Kelola Jadwal
+Admin
+RF-12
+13
+UC-13
+Kelola Booking
+Admin
+RF-13
+14
+UC-14
+Verifikasi Pembayaran
+Admin
+RF-14
+15
+UC-15
+Kelola Pelanggan
+Admin
+RF-15
+16
+UC-16
+Lihat Laporan Booking
+Pemilik/Pengelola
+RF-16
+17
+UC-17
+Lihat Laporan Transaksi
+Pemilik/Pengelola
+RF-17
+18
+UC-18
+Lihat Laporan Pendapatan
+Pemilik/Pengelola
+RF-18
+19
+UC-19
+Chat Admin
+Pelanggan
+RF-19
+20
+UC-20
+Balas Pesan Pelanggan
+Admin
+RF-20
+3.4  Realisasi Use Case
+Subbab ini menguraikan setiap use case menggunakan use case scenario yang menggambarkan interaksi antara aktor dan sistem, mencakup normal flow dan alternative flow, serta activity diagram yang memuat jalur (swimlane) aktor dan sistem.
+3.4.1  Use Case UC-01: Registrasi
+3.4.1.1  Use Case Scenario Registrasi
+Tabel 3.5 Use Case Scenario Registrasi
+Kode UC
+UC-01
+Kebutuhan
+RF-01
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pendaftaran akun baru oleh calon pelanggan agar dapat menggunakan fungsi sistem yang membutuhkan autentikasi.
+Pra-kondisi
+Calon pelanggan belum memiliki akun dan mengakses halaman registrasi.
+Pasca-kondisi
+Akun baru tersimpan pada tabel users dengan role pelanggan dan dapat digunakan untuk login.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Membuka halaman registrasi.
+Menampilkan formulir registrasi (nama, email, password, dan konfirmasi password).
+2
+Mengisi seluruh data pada formulir lalu menekan tombol Daftar.
+Memvalidasi kelengkapan dan format data yang diinput.
+3
+-
+Memeriksa bahwa email belum terdaftar pada sistem.
+4
+-
+Mengenkripsi password dan menyimpan data akun dengan role pelanggan.
+5
+-
+Menampilkan notifikasi registrasi berhasil dan mengarahkan pengguna ke halaman login.
+Alternative Flow A1: Data tidak lengkap atau format tidak valid
+Kondisi
+Terdapat kolom wajib yang kosong atau format email tidak sesuai pada langkah 2.
+A1.1
+-
+Menampilkan pesan kesalahan pada kolom yang bermasalah.
+A1.2
+Memperbaiki data dan menekan tombol Daftar kembali.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A2: Email sudah terdaftar
+Kondisi
+Email yang diinput sudah digunakan oleh akun lain pada langkah 3.
+A2.1
+-
+Menampilkan pesan bahwa email sudah digunakan.
+A2.2
+Mengganti email dengan email lain.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A3: Password dan konfirmasi password tidak sama
+Kondisi
+Isi kolom password berbeda dengan konfirmasi password pada langkah 2.
+A3.1
+-
+Menampilkan pesan bahwa konfirmasi password tidak sesuai.
+A3.2
+Mengisi ulang password.
+Melanjutkan ke langkah 2 pada normal flow.
+
+3.4.1.2  Activity Diagram Registrasi
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.2 Activity Diagram Registrasi
+3.4.2  Use Case UC-02: Login
+3.4.2.1  Use Case Scenario Login
+Tabel 3.6 Use Case Scenario Login
+Kode UC
+UC-02
+Kebutuhan
+RF-02
+Aktor
+Pelanggan, Admin, Pemilik/Pengelola
+Deskripsi
+Use case ini menggambarkan proses autentikasi pengguna agar dapat masuk ke sistem dan mengakses fungsi sesuai role masing-masing.
+Pra-kondisi
+Pengguna telah memiliki akun yang terdaftar pada sistem.
+Pasca-kondisi
+Pengguna berhasil masuk ke sistem, sesi login terbentuk, dan pengguna diarahkan ke halaman utama sesuai role.
+No
+Aksi Aktor (Pengguna)
+Reaksi Sistem
+Normal Flow
+1
+Membuka halaman login.
+Menampilkan formulir login (email dan password).
+2
+Mengisi email dan password lalu menekan tombol Login.
+Memvalidasi bahwa seluruh kolom telah terisi.
+3
+-
+Mencocokkan email dan password dengan data pada tabel users.
+4
+-
+Membentuk sesi login dan membaca role pengguna.
+5
+-
+Mengarahkan pengguna ke halaman utama sesuai role (pelanggan, admin, atau pemilik/pengelola).
+Alternative Flow A1: Kolom login kosong
+Kondisi
+Email atau password belum diisi pada langkah 2.
+A1.1
+-
+Menampilkan pesan bahwa kolom wajib diisi.
+A1.2
+Melengkapi data login.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A2: Email atau password salah
+Kondisi
+Kombinasi email dan password tidak ditemukan pada langkah 3.
+A2.1
+-
+Menampilkan pesan bahwa email atau password salah.
+A2.2
+Mengisi ulang data login.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A3: Pengguna sudah dalam keadaan login
+Kondisi
+Pengguna membuka halaman login saat sesi masih aktif.
+A3.1
+-
+Mengarahkan pengguna langsung ke halaman utama sesuai role.
+
+3.4.2.2  Activity Diagram Login
+Pengguna
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.3 Activity Diagram Login
+3.4.3  Use Case UC-03: Lihat Daftar Lapangan
+3.4.3.1  Use Case Scenario Lihat Daftar Lapangan
+Tabel 3.7 Use Case Scenario Lihat Daftar Lapangan
+Kode UC
+UC-03
+Kebutuhan
+RF-03
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan melihat seluruh lapangan olahraga yang tersedia pada sistem.
+Pra-kondisi
+Pelanggan telah login ke sistem.
+Pasca-kondisi
+Daftar lapangan yang aktif ditampilkan kepada pelanggan.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Lapangan.
+Mengambil data lapangan berstatus aktif dari basis data.
+2
+-
+Menampilkan daftar lapangan beserta foto, nama, jenis, harga per jam, dan lokasi.
+3
+Memilih jenis lapangan pada filter pencarian (opsional).
+Menampilkan daftar lapangan sesuai filter yang dipilih.
+Alternative Flow A1: Belum ada lapangan
+Kondisi
+Tidak terdapat data lapangan aktif pada langkah 1.
+A1.1
+-
+Menampilkan pesan bahwa belum ada lapangan yang tersedia.
+Alternative Flow A2: Hasil filter kosong
+Kondisi
+Tidak ada lapangan yang sesuai dengan filter pada langkah 3.
+A2.1
+-
+Menampilkan pesan bahwa lapangan tidak ditemukan.
+A2.2
+Mengubah atau mengosongkan filter.
+Menampilkan kembali daftar lapangan.
+
+3.4.3.2  Activity Diagram Lihat Daftar Lapangan
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.4 Activity Diagram Lihat Daftar Lapangan
+3.4.4  Use Case UC-04: Lihat Detail Lapangan
+3.4.4.1  Use Case Scenario Lihat Detail Lapangan
+Tabel 3.8 Use Case Scenario Lihat Detail Lapangan
+Kode UC
+UC-04
+Kebutuhan
+RF-04
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan melihat informasi lengkap dari satu lapangan yang dipilih.
+Pra-kondisi
+Pelanggan telah login dan berada pada halaman daftar lapangan.
+Pasca-kondisi
+Informasi detail lapangan ditampilkan kepada pelanggan.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih salah satu lapangan pada daftar.
+Mengambil data lengkap lapangan yang dipilih.
+2
+-
+Menampilkan detail lapangan (nama, jenis, harga per jam, lokasi, fasilitas, deskripsi, foto, dan status).
+3
+Menekan tombol Lihat Jadwal (opsional).
+Mengarahkan pelanggan ke halaman jadwal lapangan tersebut.
+Alternative Flow A1: Lapangan tidak ditemukan atau tidak aktif
+Kondisi
+Data lapangan telah dihapus atau dinonaktifkan oleh admin pada langkah 1.
+A1.1
+-
+Menampilkan pesan bahwa lapangan tidak tersedia.
+A1.2
+-
+Mengarahkan pelanggan kembali ke daftar lapangan.
+
+3.4.4.2  Activity Diagram Lihat Detail Lapangan
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.5 Activity Diagram Lihat Detail Lapangan
+3.4.5  Use Case UC-05: Lihat Jadwal
+3.4.5.1  Use Case Scenario Lihat Jadwal
+Tabel 3.9 Use Case Scenario Lihat Jadwal
+Kode UC
+UC-05
+Kebutuhan
+RF-05
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan melihat ketersediaan jadwal suatu lapangan pada tanggal tertentu.
+Pra-kondisi
+Pelanggan telah login dan telah memilih lapangan.
+Pasca-kondisi
+Daftar jadwal beserta status ketersediaannya ditampilkan kepada pelanggan.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Membuka halaman jadwal pada lapangan yang dipilih.
+Menampilkan jadwal lapangan pada tanggal default (hari ini).
+2
+Memilih tanggal yang diinginkan.
+Memeriksa validitas tanggal yang dipilih.
+3
+-
+Mengambil data jadwal lapangan pada tanggal tersebut.
+4
+-
+Menampilkan slot jam mulai dan jam selesai beserta status (tersedia atau sudah dibooking).
+Alternative Flow A1: Tanggal tidak valid
+Kondisi
+Tanggal yang dipilih telah lewat pada langkah 2.
+A1.1
+-
+Menampilkan pesan bahwa tanggal tidak valid.
+A1.2
+Memilih tanggal lain.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A2: Tidak ada jadwal
+Kondisi
+Admin belum menyediakan jadwal pada tanggal yang dipilih.
+A2.1
+-
+Menampilkan pesan bahwa belum ada jadwal pada tanggal tersebut.
+
+3.4.5.2  Activity Diagram Lihat Jadwal
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.6 Activity Diagram Lihat Jadwal
+3.4.6  Use Case UC-06: Buat Booking
+3.4.6.1  Use Case Scenario Buat Booking
+Tabel 3.10 Use Case Scenario Buat Booking
+Kode UC
+UC-06
+Kebutuhan
+RF-06
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan memesan lapangan pada jadwal yang tersedia.
+Pra-kondisi
+Pelanggan telah login dan terdapat jadwal berstatus tersedia.
+Pasca-kondisi
+Data booking tersimpan dengan status Menunggu Pembayaran dan jadwal terkait tidak lagi berstatus tersedia.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih slot jadwal berstatus tersedia lalu menekan tombol Booking.
+Memeriksa ketersediaan jadwal yang dipilih.
+2
+-
+Menghitung total harga berdasarkan harga per jam dan durasi jadwal.
+3
+-
+Menampilkan ringkasan booking (lapangan, tanggal, jam, dan total harga).
+4
+Memeriksa ringkasan dan menekan tombol Konfirmasi.
+Menyimpan data booking dengan status Menunggu Pembayaran.
+5
+-
+Mengubah status jadwal menjadi sudah dibooking.
+6
+-
+Menampilkan kode booking dan mengarahkan pelanggan ke halaman pembayaran.
+Alternative Flow A1: Jadwal sudah diambil pengguna lain
+Kondisi
+Jadwal tidak lagi tersedia saat pemeriksaan pada langkah 1 atau saat konfirmasi pada langkah 4.
+A1.1
+-
+Menampilkan pesan bahwa jadwal sudah tidak tersedia.
+A1.2
+Memilih jadwal lain.
+Menampilkan kembali daftar jadwal.
+Alternative Flow A2: Pelanggan belum login
+Kondisi
+Sesi login tidak ditemukan saat pelanggan menekan tombol Booking.
+A2.1
+-
+Mengarahkan pelanggan ke halaman login.
+A2.2
+Melakukan login.
+Mengembalikan pelanggan ke halaman jadwal.
+Alternative Flow A3: Pelanggan membatalkan proses
+Kondisi
+Pelanggan menekan tombol Batal pada ringkasan booking di langkah 4.
+A3.1
+-
+Tidak menyimpan data apa pun dan mengembalikan pelanggan ke halaman jadwal.
+
+3.4.6.2  Activity Diagram Buat Booking
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.7 Activity Diagram Buat Booking
+3.4.7  Use Case UC-07: Pembayaran DP/Lunas
+3.4.7.1  Use Case Scenario Pembayaran DP/Lunas
+Tabel 3.11 Use Case Scenario Pembayaran DP/Lunas
+Kode UC
+UC-07
+Kebutuhan
+RF-07
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan membayar booking, baik berupa uang muka (DP) maupun pembayaran lunas, dengan mengunggah bukti pembayaran.
+Pra-kondisi
+Pelanggan telah login dan memiliki booking dengan status Menunggu Pembayaran.
+Pasca-kondisi
+Data pembayaran tersimpan dengan status Menunggu Verifikasi dan menunggu pemeriksaan oleh admin.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih booking yang akan dibayar lalu menekan tombol Bayar.
+Menampilkan rincian booking, total harga, dan informasi tujuan pembayaran.
+2
+Memilih jenis pembayaran (DP atau Lunas) dan metode pembayaran.
+Menampilkan nominal yang harus dibayarkan sesuai jenis pembayaran.
+3
+Melakukan transfer di luar sistem lalu mengunggah bukti pembayaran.
+Memvalidasi format dan ukuran berkas bukti pembayaran.
+4
+Menekan tombol Kirim.
+Menyimpan data pembayaran dengan status Menunggu Verifikasi.
+5
+-
+Memperbarui status booking dan menampilkan notifikasi bahwa pembayaran menunggu verifikasi admin.
+Alternative Flow A1: Berkas bukti tidak valid
+Kondisi
+Format atau ukuran berkas tidak sesuai ketentuan pada langkah 3.
+A1.1
+-
+Menampilkan pesan bahwa berkas tidak valid.
+A1.2
+Mengunggah berkas yang sesuai.
+Melanjutkan ke langkah 3 pada normal flow.
+Alternative Flow A2: Bukti pembayaran belum diunggah
+Kondisi
+Pelanggan menekan tombol Kirim tanpa berkas pada langkah 4.
+A2.1
+-
+Menampilkan pesan bahwa bukti pembayaran wajib diunggah.
+Alternative Flow A3: Booking tidak dapat dibayar
+Kondisi
+Booking telah dibatalkan atau telah lunas pada langkah 1.
+A3.1
+-
+Menampilkan pesan bahwa booking tidak dapat dibayar dan mengarahkan pelanggan ke status booking.
+Alternative Flow A4: Pelunasan setelah DP
+Kondisi
+Pelanggan telah membayar DP yang diverifikasi dan membayar sisa tagihan.
+A4.1
+-
+Menampilkan sisa tagihan sebagai nominal pembayaran.
+A4.2
+Mengunggah bukti pelunasan.
+Melanjutkan ke langkah 4 pada normal flow.
+
+3.4.7.2  Activity Diagram Pembayaran DP/Lunas
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.8 Activity Diagram Pembayaran DP/Lunas
+3.4.8  Use Case UC-08: Lihat Status Booking
+3.4.8.1  Use Case Scenario Lihat Status Booking
+Tabel 3.12 Use Case Scenario Lihat Status Booking
+Kode UC
+UC-08
+Kebutuhan
+RF-08
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan memantau status booking dan status pembayaran dari pesanan yang sedang berjalan.
+Pra-kondisi
+Pelanggan telah login dan memiliki minimal satu booking.
+Pasca-kondisi
+Status booking dan status pembayaran ditampilkan kepada pelanggan.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Status Booking.
+Mengambil data booking aktif milik pelanggan.
+2
+-
+Menampilkan daftar booking beserta status booking dan status pembayaran.
+3
+Memilih salah satu booking untuk melihat detail.
+Menampilkan detail booking (lapangan, jadwal, total harga, dan riwayat pembayaran).
+Alternative Flow A1: Belum ada booking aktif
+Kondisi
+Pelanggan tidak memiliki booking aktif pada langkah 1.
+A1.1
+-
+Menampilkan pesan bahwa belum ada booking dan menyediakan tautan menuju daftar lapangan.
+
+3.4.8.2  Activity Diagram Lihat Status Booking
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.9 Activity Diagram Lihat Status Booking
+3.4.9  Use Case UC-09: Lihat Riwayat Booking
+3.4.9.1  Use Case Scenario Lihat Riwayat Booking
+Tabel 3.13 Use Case Scenario Lihat Riwayat Booking
+Kode UC
+UC-09
+Kebutuhan
+RF-09
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan melihat seluruh riwayat booking yang pernah dilakukan.
+Pra-kondisi
+Pelanggan telah login ke sistem.
+Pasca-kondisi
+Riwayat booking pelanggan ditampilkan secara berurutan dari yang terbaru.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Riwayat Booking.
+Mengambil seluruh data booking milik pelanggan.
+2
+-
+Menampilkan riwayat booking terurut dari yang terbaru beserta statusnya.
+3
+Memilih salah satu riwayat (opsional).
+Menampilkan detail booking yang dipilih.
+Alternative Flow A1: Belum ada riwayat
+Kondisi
+Pelanggan belum pernah melakukan booking.
+A1.1
+-
+Menampilkan pesan bahwa riwayat booking masih kosong.
+
+3.4.9.2  Activity Diagram Lihat Riwayat Booking
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.10 Activity Diagram Lihat Riwayat Booking
+3.4.10  Use Case UC-10: Batalkan Booking
+3.4.10.1  Use Case Scenario Batalkan Booking
+Tabel 3.14 Use Case Scenario Batalkan Booking
+Kode UC
+UC-10
+Kebutuhan
+RF-10
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan membatalkan booking yang belum berlangsung.
+Pra-kondisi
+Pelanggan telah login dan memiliki booking yang masih dapat dibatalkan.
+Pasca-kondisi
+Status booking menjadi Dibatalkan dan jadwal terkait kembali tersedia.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih booking lalu menekan tombol Batalkan.
+Memeriksa apakah booking masih dapat dibatalkan.
+2
+-
+Menampilkan dialog konfirmasi pembatalan.
+3
+Menekan tombol Ya, Batalkan.
+Mengubah status booking menjadi Dibatalkan.
+4
+-
+Mengubah status jadwal terkait menjadi tersedia kembali.
+5
+-
+Menampilkan notifikasi bahwa booking berhasil dibatalkan.
+Alternative Flow A1: Booking tidak dapat dibatalkan
+Kondisi
+Booking telah selesai, telah dibatalkan, atau waktu pemakaian telah dimulai pada langkah 1.
+A1.1
+-
+Menampilkan pesan bahwa booking tidak dapat dibatalkan.
+Alternative Flow A2: Pelanggan mengurungkan pembatalan
+Kondisi
+Pelanggan menekan tombol Tidak pada dialog konfirmasi di langkah 3.
+A2.1
+-
+Menutup dialog dan mempertahankan status booking.
+Alternative Flow A3: Pembayaran sudah diverifikasi
+Kondisi
+Booking telah memiliki pembayaran yang diverifikasi.
+A3.1
+-
+Menampilkan informasi bahwa pengembalian dana mengikuti kebijakan pengelola dan ditangani admin.
+A3.2
+Menekan tombol Ya, Batalkan.
+Melanjutkan ke langkah 3 pada normal flow.
+
+3.4.10.2  Activity Diagram Batalkan Booking
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.11 Activity Diagram Batalkan Booking
+3.4.11  Use Case UC-11: Kelola Lapangan
+3.4.11.1  Use Case Scenario Kelola Lapangan
+Tabel 3.15 Use Case Scenario Kelola Lapangan
+Kode UC
+UC-11
+Kebutuhan
+RF-11
+Aktor
+Admin
+Deskripsi
+Use case ini menggambarkan proses admin menambah, mengubah, menghapus, dan melihat data lapangan.
+Pra-kondisi
+Admin telah login ke sistem.
+Pasca-kondisi
+Data lapangan pada basis data telah diperbarui sesuai aksi yang dilakukan admin.
+No
+Aksi Aktor (Admin)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Kelola Lapangan.
+Menampilkan daftar seluruh lapangan.
+2
+Menekan tombol Tambah Lapangan.
+Menampilkan formulir data lapangan.
+3
+Mengisi nama, jenis, harga per jam, lokasi, fasilitas, deskripsi, foto, dan status lalu menekan Simpan.
+Memvalidasi data yang diinput.
+4
+-
+Menyimpan data lapangan baru ke basis data.
+5
+-
+Menampilkan notifikasi berhasil dan memperbarui daftar lapangan.
+Alternative Flow A1: Validasi gagal
+Kondisi
+Data wajib kosong atau format foto tidak sesuai pada langkah 3.
+A1.1
+-
+Menampilkan pesan kesalahan pada kolom yang bermasalah.
+A1.2
+Memperbaiki data.
+Melanjutkan ke langkah 3 pada normal flow.
+Alternative Flow A2: Ubah data lapangan
+Kondisi
+Admin memilih tombol Ubah pada salah satu lapangan.
+A2.1
+Memilih tombol Ubah.
+Menampilkan formulir berisi data lapangan yang sudah ada.
+A2.2
+Mengubah data lalu menekan Simpan.
+Memvalidasi dan menyimpan perubahan, kemudian menampilkan notifikasi berhasil.
+Alternative Flow A3: Hapus data lapangan
+Kondisi
+Admin memilih tombol Hapus pada salah satu lapangan.
+A3.1
+Memilih tombol Hapus.
+Menampilkan dialog konfirmasi penghapusan.
+A3.2
+Menekan tombol Ya.
+Menghapus data lapangan dan menampilkan notifikasi berhasil.
+Alternative Flow A4: Lapangan masih memiliki booking aktif
+Kondisi
+Admin menghapus lapangan yang masih berkaitan dengan booking aktif pada A3.
+A4.1
+-
+Menolak penghapusan dan menampilkan pesan bahwa lapangan masih digunakan; admin disarankan menonaktifkan lapangan.
+
+3.4.11.2  Activity Diagram Kelola Lapangan
+Admin
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.12 Activity Diagram Kelola Lapangan
+3.4.12  Use Case UC-12: Kelola Jadwal
+3.4.12.1  Use Case Scenario Kelola Jadwal
+Tabel 3.16 Use Case Scenario Kelola Jadwal
+Kode UC
+UC-12
+Kebutuhan
+RF-12
+Aktor
+Admin
+Deskripsi
+Use case ini menggambarkan proses admin menambah, mengubah, menghapus, dan mengatur status jadwal lapangan.
+Pra-kondisi
+Admin telah login dan terdapat minimal satu lapangan.
+Pasca-kondisi
+Data jadwal pada basis data telah diperbarui sesuai aksi yang dilakukan admin.
+No
+Aksi Aktor (Admin)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Kelola Jadwal.
+Menampilkan daftar jadwal berdasarkan lapangan dan tanggal.
+2
+Menekan tombol Tambah Jadwal.
+Menampilkan formulir jadwal.
+3
+Memilih lapangan, tanggal, jam mulai, dan jam selesai lalu menekan Simpan.
+Memvalidasi data dan memeriksa bahwa jadwal tidak bentrok.
+4
+-
+Menyimpan jadwal baru dengan status tersedia.
+5
+-
+Menampilkan notifikasi berhasil dan memperbarui daftar jadwal.
+Alternative Flow A1: Jadwal bentrok
+Kondisi
+Rentang waktu bertumpang tindih dengan jadwal lain pada lapangan yang sama pada langkah 3.
+A1.1
+-
+Menampilkan pesan bahwa jadwal bentrok.
+A1.2
+Mengubah jam atau tanggal.
+Melanjutkan ke langkah 3 pada normal flow.
+Alternative Flow A2: Jam tidak valid
+Kondisi
+Jam selesai lebih awal atau sama dengan jam mulai pada langkah 3.
+A2.1
+-
+Menampilkan pesan bahwa jam tidak valid.
+A2.2
+Memperbaiki jam.
+Melanjutkan ke langkah 3 pada normal flow.
+Alternative Flow A3: Ubah jadwal atau status jadwal
+Kondisi
+Admin memilih tombol Ubah pada salah satu jadwal.
+A3.1
+Mengubah data atau status jadwal lalu menekan Simpan.
+Memvalidasi dan menyimpan perubahan, kemudian menampilkan notifikasi berhasil.
+Alternative Flow A4: Hapus jadwal
+Kondisi
+Admin memilih tombol Hapus pada salah satu jadwal.
+A4.1
+Memilih tombol Hapus lalu menekan Ya.
+Menghapus jadwal jika belum memiliki booking, atau menolak dan menampilkan pesan bila jadwal sudah dibooking.
+
+3.4.12.2  Activity Diagram Kelola Jadwal
+Admin
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.13 Activity Diagram Kelola Jadwal
+3.4.13  Use Case UC-13: Kelola Booking
+3.4.13.1  Use Case Scenario Kelola Booking
+Tabel 3.17 Use Case Scenario Kelola Booking
+Kode UC
+UC-13
+Kebutuhan
+RF-13
+Aktor
+Admin
+Deskripsi
+Use case ini menggambarkan proses admin memantau seluruh booking dan memperbarui status booking.
+Pra-kondisi
+Admin telah login ke sistem.
+Pasca-kondisi
+Status booking dan jadwal terkait telah diperbarui sesuai aksi admin.
+No
+Aksi Aktor (Admin)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Kelola Booking.
+Menampilkan daftar seluruh booking.
+2
+Memilih filter status atau tanggal (opsional).
+Menampilkan booking sesuai filter.
+3
+Memilih salah satu booking.
+Menampilkan detail booking beserta data pelanggan dan pembayaran.
+4
+Memilih status baru lalu menekan Simpan.
+Memeriksa bahwa perubahan status valid.
+5
+-
+Menyimpan status baru dan menampilkan notifikasi berhasil.
+Alternative Flow A1: Data booking kosong
+Kondisi
+Tidak ada booking yang sesuai pada langkah 1 atau 2.
+A1.1
+-
+Menampilkan pesan bahwa data booking tidak ditemukan.
+Alternative Flow A2: Perubahan status tidak valid
+Kondisi
+Status yang dipilih tidak sesuai alur status booking pada langkah 4.
+A2.1
+-
+Menampilkan pesan bahwa perubahan status tidak diperbolehkan.
+Alternative Flow A3: Admin membatalkan booking
+Kondisi
+Admin memilih status Dibatalkan pada langkah 4.
+A3.1
+-
+Mengubah status booking menjadi Dibatalkan dan mengembalikan status jadwal menjadi tersedia.
+
+3.4.13.2  Activity Diagram Kelola Booking
+Admin
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.14 Activity Diagram Kelola Booking
+3.4.14  Use Case UC-14: Verifikasi Pembayaran
+3.4.14.1  Use Case Scenario Verifikasi Pembayaran
+Tabel 3.18 Use Case Scenario Verifikasi Pembayaran
+Kode UC
+UC-14
+Kebutuhan
+RF-14
+Aktor
+Admin
+Deskripsi
+Use case ini menggambarkan proses admin memeriksa bukti pembayaran dari pelanggan dan menetapkan hasil verifikasinya.
+Pra-kondisi
+Admin telah login dan terdapat pembayaran berstatus Menunggu Verifikasi.
+Pasca-kondisi
+Status pembayaran dan status booking telah diperbarui sesuai hasil verifikasi.
+No
+Aksi Aktor (Admin)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Verifikasi Pembayaran.
+Menampilkan daftar pembayaran berstatus Menunggu Verifikasi.
+2
+Memilih salah satu pembayaran.
+Menampilkan detail pembayaran dan bukti pembayaran yang diunggah.
+3
+Memeriksa kesesuaian bukti dengan nominal dan data booking, lalu menekan tombol Terima.
+Mengubah status pembayaran menjadi terverifikasi (DP atau lunas).
+4
+-
+Memperbarui status booking menjadi Dikonfirmasi.
+5
+-
+Menampilkan notifikasi bahwa verifikasi berhasil.
+Alternative Flow A1: Pembayaran ditolak
+Kondisi
+Bukti tidak sesuai atau tidak dapat dibaca pada langkah 3.
+A1.1
+Menekan tombol Tolak.
+Mengubah status pembayaran menjadi Ditolak.
+A1.2
+-
+Mengembalikan status booking menjadi Menunggu Pembayaran sehingga pelanggan dapat mengunggah ulang bukti.
+Alternative Flow A2: Tidak ada pembayaran menunggu verifikasi
+Kondisi
+Tidak ada data pembayaran berstatus Menunggu Verifikasi pada langkah 1.
+A2.1
+-
+Menampilkan pesan bahwa tidak ada pembayaran yang perlu diverifikasi.
+
+3.4.14.2  Activity Diagram Verifikasi Pembayaran
+Admin
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.15 Activity Diagram Verifikasi Pembayaran
+3.4.15  Use Case UC-15: Kelola Pelanggan
+3.4.15.1  Use Case Scenario Kelola Pelanggan
+Tabel 3.19 Use Case Scenario Kelola Pelanggan
+Kode UC
+UC-15
+Kebutuhan
+RF-15
+Aktor
+Admin
+Deskripsi
+Use case ini menggambarkan proses admin melihat, mencari, mengubah, dan menghapus data pelanggan.
+Pra-kondisi
+Admin telah login ke sistem.
+Pasca-kondisi
+Data pelanggan pada basis data telah diperbarui sesuai aksi admin.
+No
+Aksi Aktor (Admin)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Kelola Pelanggan.
+Menampilkan daftar pelanggan.
+2
+Mengetikkan kata kunci pada kolom pencarian (opsional).
+Menampilkan pelanggan yang sesuai dengan kata kunci.
+3
+Memilih salah satu pelanggan.
+Menampilkan detail pelanggan beserta riwayat booking.
+4
+Mengubah data pelanggan lalu menekan Simpan.
+Memvalidasi data yang diinput.
+5
+-
+Menyimpan perubahan dan menampilkan notifikasi berhasil.
+Alternative Flow A1: Pelanggan tidak ditemukan
+Kondisi
+Kata kunci tidak sesuai dengan data mana pun pada langkah 2.
+A1.1
+-
+Menampilkan pesan bahwa pelanggan tidak ditemukan.
+Alternative Flow A2: Email duplikat
+Kondisi
+Email baru telah digunakan akun lain pada langkah 4.
+A2.1
+-
+Menampilkan pesan bahwa email sudah digunakan.
+A2.2
+Mengganti email.
+Melanjutkan ke langkah 4 pada normal flow.
+Alternative Flow A3: Hapus data pelanggan
+Kondisi
+Admin memilih tombol Hapus pada salah satu pelanggan.
+A3.1
+Menekan tombol Hapus lalu Ya.
+Menghapus data jika pelanggan tidak memiliki booking aktif, atau menolak dengan pesan bila masih ada booking aktif.
+
+3.4.15.2  Activity Diagram Kelola Pelanggan
+Admin
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.16 Activity Diagram Kelola Pelanggan
+3.4.16  Use Case UC-16: Lihat Laporan Booking
+3.4.16.1  Use Case Scenario Lihat Laporan Booking
+Tabel 3.20 Use Case Scenario Lihat Laporan Booking
+Kode UC
+UC-16
+Kebutuhan
+RF-16
+Aktor
+Pemilik/Pengelola
+Deskripsi
+Use case ini menggambarkan proses pemilik/pengelola melihat rekapitulasi data booking pada periode tertentu.
+Pra-kondisi
+Pemilik/pengelola telah login ke sistem.
+Pasca-kondisi
+Laporan booking pada periode yang dipilih ditampilkan.
+No
+Aksi Aktor (Pemilik/Pengelola)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Laporan Booking.
+Menampilkan formulir pemilihan periode.
+2
+Memilih periode laporan lalu menekan tombol Tampilkan.
+Memvalidasi periode yang dipilih.
+3
+-
+Mengambil data booking pada periode tersebut.
+4
+-
+Menampilkan laporan berupa tabel booking dan ringkasan jumlah booking per status.
+Alternative Flow A1: Periode tidak valid
+Kondisi
+Tanggal akhir lebih awal dari tanggal awal pada langkah 2.
+A1.1
+-
+Menampilkan pesan bahwa periode tidak valid.
+A1.2
+Memperbaiki periode.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A2: Tidak ada data
+Kondisi
+Tidak ada booking pada periode yang dipilih.
+A2.1
+-
+Menampilkan pesan bahwa data pada periode tersebut tidak ditemukan.
+
+3.4.16.2  Activity Diagram Lihat Laporan Booking
+Pemilik/Pengelola
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.17 Activity Diagram Lihat Laporan Booking
+3.4.17  Use Case UC-17: Lihat Laporan Transaksi
+3.4.17.1  Use Case Scenario Lihat Laporan Transaksi
+Tabel 3.21 Use Case Scenario Lihat Laporan Transaksi
+Kode UC
+UC-17
+Kebutuhan
+RF-17
+Aktor
+Pemilik/Pengelola
+Deskripsi
+Use case ini menggambarkan proses pemilik/pengelola melihat rekapitulasi transaksi pembayaran pada periode tertentu.
+Pra-kondisi
+Pemilik/pengelola telah login ke sistem.
+Pasca-kondisi
+Laporan transaksi pada periode yang dipilih ditampilkan.
+No
+Aksi Aktor (Pemilik/Pengelola)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Laporan Transaksi.
+Menampilkan formulir pemilihan periode.
+2
+Memilih periode laporan lalu menekan tombol Tampilkan.
+Memvalidasi periode yang dipilih.
+3
+-
+Mengambil data pembayaran pada periode tersebut.
+4
+-
+Menampilkan laporan berupa tabel transaksi (booking, metode, jumlah, tanggal, dan status pembayaran).
+Alternative Flow A1: Periode tidak valid
+Kondisi
+Tanggal akhir lebih awal dari tanggal awal pada langkah 2.
+A1.1
+-
+Menampilkan pesan bahwa periode tidak valid.
+A1.2
+Memperbaiki periode.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A2: Tidak ada data
+Kondisi
+Tidak ada transaksi pada periode yang dipilih.
+A2.1
+-
+Menampilkan pesan bahwa data pada periode tersebut tidak ditemukan.
+
+3.4.17.2  Activity Diagram Lihat Laporan Transaksi
+Pemilik/Pengelola
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.18 Activity Diagram Lihat Laporan Transaksi
+3.4.18  Use Case UC-18: Lihat Laporan Pendapatan
+3.4.18.1  Use Case Scenario Lihat Laporan Pendapatan
+Tabel 3.22 Use Case Scenario Lihat Laporan Pendapatan
+Kode UC
+UC-18
+Kebutuhan
+RF-18
+Aktor
+Pemilik/Pengelola
+Deskripsi
+Use case ini menggambarkan proses pemilik/pengelola melihat total pendapatan dari pembayaran terverifikasi pada periode tertentu.
+Pra-kondisi
+Pemilik/pengelola telah login ke sistem.
+Pasca-kondisi
+Laporan pendapatan pada periode yang dipilih ditampilkan.
+No
+Aksi Aktor (Pemilik/Pengelola)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Laporan Pendapatan.
+Menampilkan formulir pemilihan periode.
+2
+Memilih periode laporan lalu menekan tombol Tampilkan.
+Memvalidasi periode yang dipilih.
+3
+-
+Menghitung total pendapatan dari pembayaran berstatus terverifikasi pada periode tersebut.
+4
+-
+Menampilkan total pendapatan beserta rincian per lapangan atau per tanggal.
+Alternative Flow A1: Periode tidak valid
+Kondisi
+Tanggal akhir lebih awal dari tanggal awal pada langkah 2.
+A1.1
+-
+Menampilkan pesan bahwa periode tidak valid.
+A1.2
+Memperbaiki periode.
+Melanjutkan ke langkah 2 pada normal flow.
+Alternative Flow A2: Tidak ada pendapatan
+Kondisi
+Tidak ada pembayaran terverifikasi pada periode yang dipilih.
+A2.1
+-
+Menampilkan total pendapatan Rp0 dan pesan bahwa belum ada transaksi.
+
+3.4.18.2  Activity Diagram Lihat Laporan Pendapatan
+Pemilik/Pengelola
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.19 Activity Diagram Lihat Laporan Pendapatan
+3.4.19  Use Case UC-19: Chat Admin
+3.4.19.1  Use Case Scenario Chat Admin
+Tabel 3.23 Use Case Scenario Chat Admin
+Kode UC
+UC-19
+Kebutuhan
+RF-19
+Aktor
+Pelanggan
+Deskripsi
+Use case ini menggambarkan proses pelanggan berkomunikasi dengan admin melalui fitur chat untuk pemesanan dengan durasi sewa lebih dari 4 jam.
+Pra-kondisi
+Pelanggan telah login dan memiliki booking dengan durasi sewa lebih dari 4 jam.
+Pasca-kondisi
+Pesan pelanggan tersimpan dan dapat dibaca oleh admin.
+No
+Aksi Aktor (Pelanggan)
+Reaksi Sistem
+Normal Flow
+1
+Memilih booking lalu menekan tombol Chat Admin.
+Memeriksa bahwa durasi sewa booking lebih dari 4 jam.
+2
+-
+Menampilkan ruang percakapan beserta riwayat pesan.
+3
+Menulis pesan lalu menekan tombol Kirim.
+Memvalidasi bahwa pesan tidak kosong.
+4
+-
+Menyimpan pesan dan menampilkannya pada ruang percakapan.
+Alternative Flow A1: Durasi sewa tidak memenuhi syarat
+Kondisi
+Durasi sewa tidak lebih dari 4 jam pada langkah 1.
+A1.1
+-
+Menampilkan pesan bahwa fitur chat hanya tersedia untuk sewa lebih dari 4 jam.
+Alternative Flow A2: Pesan kosong
+Kondisi
+Pelanggan menekan tombol Kirim tanpa mengisi pesan pada langkah 3.
+A2.1
+-
+Tidak mengirim pesan dan menampilkan peringatan bahwa pesan tidak boleh kosong.
+
+3.4.19.2  Activity Diagram Chat Admin
+Pelanggan
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.20 Activity Diagram Chat Admin
+3.4.20  Use Case UC-20: Balas Pesan Pelanggan
+3.4.20.1  Use Case Scenario Balas Pesan Pelanggan
+Tabel 3.24 Use Case Scenario Balas Pesan Pelanggan
+Kode UC
+UC-20
+Kebutuhan
+RF-20
+Aktor
+Admin
+Deskripsi
+Use case ini menggambarkan proses admin membaca dan membalas pesan yang dikirim pelanggan melalui fitur chat.
+Pra-kondisi
+Admin telah login dan terdapat pesan dari pelanggan.
+Pasca-kondisi
+Balasan admin tersimpan dan dapat dibaca oleh pelanggan.
+No
+Aksi Aktor (Admin)
+Reaksi Sistem
+Normal Flow
+1
+Memilih menu Pesan Pelanggan.
+Menampilkan daftar percakapan beserta penanda pesan belum dibaca.
+2
+Memilih salah satu percakapan.
+Menampilkan seluruh isi percakapan dan menandai pesan sebagai telah dibaca.
+3
+Menulis balasan lalu menekan tombol Kirim.
+Memvalidasi bahwa balasan tidak kosong.
+4
+-
+Menyimpan balasan dan menampilkannya pada ruang percakapan.
+Alternative Flow A1: Tidak ada pesan
+Kondisi
+Belum ada pesan dari pelanggan pada langkah 1.
+A1.1
+-
+Menampilkan pesan bahwa belum ada percakapan.
+Alternative Flow A2: Balasan kosong
+Kondisi
+Admin menekan tombol Kirim tanpa mengisi balasan pada langkah 3.
+A2.1
+-
+Tidak mengirim balasan dan menampilkan peringatan bahwa balasan tidak boleh kosong.
+
+3.4.20.2  Activity Diagram Balas Pesan Pelanggan
+Admin
+Sistem
+[ Alur aktivitas aktor ]
+[ Alur aktivitas sistem ]
+Gambar 3.21 Activity Diagram Balas Pesan Pelanggan
+3.5  Class Diagram
+Class diagram pada gambar berikut menggambarkan struktur kelas pada sistem beserta atribut, operasi, dan hubungan antarkelas. Kelas Admin, Pelanggan, dan PemilikPengelola merupakan turunan (generalisasi) dari kelas User yang menyimpan data akun dan fungsi autentikasi.
+
+Gambar 3.22 Class Diagram Sistem Booking Lapangan Olahraga
+[CATATAN PENULIS — hapus setelah dicek: class diagram harus sesuai dengan kode program. Pastikan nama atribut/method sama dengan model dan controller di Laravel, serta tambahkan kelas untuk fitur chat (mis. Pesan) bila sudah ada di kode.]
+3.5.1  Deskripsi Kelas
+Tabel 3.25 Deskripsi Kelas
+Kelas
+Atribut
+Operasi
+Keterangan
+User
+id, nama, email, password, role
+register(), login(), logout()
+Kelas induk yang menyimpan data akun seluruh pengguna.
+Admin
+(mewarisi User)
+kelolaLapangan(), kelolaJadwal(), kelolaBooking(), verifikasiPembayaran(), kelolaPelanggan()
+Pengguna yang mengelola data operasional.
+Pelanggan
+(mewarisi User)
+lihatLapangan(), lihatJadwal(), buatBooking(), bayar(), lihatStatusBooking(), lihatRiwayat(), batalkanBooking()
+Pengguna yang melakukan pemesanan lapangan.
+PemilikPengelola
+(mewarisi User)
+lihatLaporanBooking(), lihatLaporanTransaksi(), lihatLaporanPendapatan()
+Pengguna yang melihat laporan.
+Lapangan
+id_lapangan, nama_lapangan, jenis_lapangan, harga_per_jam, lokasi, fasilitas, deskripsi, foto, status
+tambah(), ubah(), hapus(), detail()
+Data lapangan olahraga yang disewakan.
+Jadwal
+id_jadwal, id_lapangan, tanggal, jam_mulai, jam_selesai, status
+tambah(), ubah(), hapus(), cekKetersediaan(), ubahStatus()
+Data ketersediaan waktu lapangan.
+Booking
+id_booking, id_user, id_lapangan, id_jadwal, tanggal_booking, total_harga, status_booking
+buat(), hitungTotal(), batalkan(), ubahStatus()
+Transaksi pemesanan lapangan.
+Pembayaran
+id_pembayaran, id_booking, metode_pembayaran, jumlah, tanggal_pembayaran, bukti_pembayaran, status_pembayaran
+simpan(), unggahBukti()
+Pembayaran atas suatu booking.
+
+3.5.2  Relasi Antarkelas
+Tabel 3.26 Relasi Antarkelas
+Kelas Asal
+Relasi
+Kelas Tujuan
+Multiplisitas
+Keterangan
+Admin, Pelanggan, PemilikPengelola
+Generalisasi
+User
+-
+Ketiganya adalah turunan kelas User.
+Pelanggan
+Asosiasi (membuat)
+Booking
+1 : 0..*
+Satu pelanggan dapat membuat banyak booking.
+Lapangan
+Asosiasi
+Booking
+1 : 0..*
+Satu lapangan dapat dipesan melalui banyak booking.
+Lapangan
+Asosiasi
+Jadwal
+1 : 0..*
+Satu lapangan memiliki banyak jadwal.
+Jadwal
+Asosiasi
+Booking
+1 : 0..1
+Satu jadwal dipakai oleh paling banyak satu booking.
+Booking
+Asosiasi
+Pembayaran
+1 : 0..*
+Satu booking dapat memiliki satu atau lebih pembayaran (DP dan pelunasan).
+Admin
+Asosiasi (memverifikasi)
+Pembayaran
+1 : 0..*
+Admin memverifikasi pembayaran.
+3.6  Kebutuhan Data
+Sistem menyimpan lima kelompok data utama sebagaimana dirinci pada subbab berikut.
+3.6.1  Data Pengguna (users)
+Menyimpan informasi akun yang menggunakan sistem.
+Tabel 3.27 Atribut Data Pengguna (users)
+No
+Atribut
+Keterangan
+1
+id
+Identitas unik pengguna
+2
+nama
+Nama lengkap pengguna
+3
+email
+Alamat email untuk login (unik)
+4
+password
+Kata sandi dalam bentuk terenkripsi
+5
+role
+Peran pengguna: pelanggan, admin, atau pemilik/pengelola
+
+3.6.2  Data Lapangan (lapangan)
+Menyimpan informasi lapangan olahraga.
+Tabel 3.28 Atribut Data Lapangan (lapangan)
+No
+Atribut
+Keterangan
+1
+id_lapangan
+Identitas unik lapangan
+2
+nama_lapangan
+Nama lapangan
+3
+jenis_lapangan
+Jenis olahraga lapangan
+4
+harga_per_jam
+Tarif sewa per jam
+5
+lokasi
+Lokasi lapangan
+6
+fasilitas
+Fasilitas yang tersedia
+7
+deskripsi
+Deskripsi lapangan
+8
+foto
+Berkas foto lapangan
+9
+status
+Status lapangan (aktif atau nonaktif)
+
+3.6.3  Data Jadwal (jadwal)
+Menyimpan ketersediaan waktu lapangan.
+Tabel 3.29 Atribut Data Jadwal (jadwal)
+No
+Atribut
+Keterangan
+1
+id_jadwal
+Identitas unik jadwal
+2
+id_lapangan
+Lapangan pemilik jadwal
+3
+tanggal
+Tanggal jadwal
+4
+jam_mulai
+Jam mulai pemakaian
+5
+jam_selesai
+Jam selesai pemakaian
+6
+status
+Status jadwal (tersedia atau sudah dibooking)
+
+3.6.4  Data Booking (booking)
+Menyimpan transaksi pemesanan lapangan.
+Tabel 3.30 Atribut Data Booking (booking)
+No
+Atribut
+Keterangan
+1
+id_booking
+Identitas unik booking
+2
+id_user
+Pelanggan yang memesan
+3
+id_lapangan
+Lapangan yang dipesan
+4
+id_jadwal
+Jadwal yang dipesan
+5
+tanggal_booking
+Tanggal booking dibuat
+6
+total_harga
+Total biaya sewa
+7
+status_booking
+Status booking (menunggu pembayaran, dikonfirmasi, selesai, dibatalkan)
+
+3.6.5  Data Pembayaran (pembayaran)
+Menyimpan informasi pembayaran dari booking.
+Tabel 3.31 Atribut Data Pembayaran (pembayaran)
+No
+Atribut
+Keterangan
+1
+id_pembayaran
+Identitas unik pembayaran
+2
+id_booking
+Booking yang dibayar
+3
+metode_pembayaran
+Metode pembayaran yang digunakan
+4
+jumlah
+Nominal pembayaran
+5
+tanggal_pembayaran
+Tanggal pembayaran
+6
+bukti_pembayaran
+Berkas bukti pembayaran
+7
+status_pembayaran
+Status pembayaran (menunggu verifikasi, diterima, ditolak)
+
+3.6.6  Skema Basis Data (ERD)
+Hubungan antartabel pada basis data digambarkan melalui Entity Relationship Diagram (ERD) berikut.
+[ Tempel Entity Relationship Diagram (ERD) di sini ]
+Gambar 3.23 Entity Relationship Diagram
+3.6.7  Alur Status Data
+Status pada data utama berubah mengikuti proses bisnis sebagaimana dirangkum pada tabel berikut.
+Tabel 3.32 Alur Status Data
+Data
+Status
+Perubahan Status
+Booking
+Menunggu Pembayaran, Menunggu Verifikasi, Dikonfirmasi, Selesai, Dibatalkan
+Dibuat dengan status Menunggu Pembayaran; berubah ke Menunggu Verifikasi setelah bukti diunggah; Dikonfirmasi setelah pembayaran diterima admin; Selesai setelah waktu pemakaian berakhir; Dibatalkan oleh pelanggan atau admin.
+Pembayaran
+Menunggu Verifikasi, Diterima (DP/Lunas), Ditolak
+Dibuat dengan status Menunggu Verifikasi; admin mengubahnya menjadi Diterima atau Ditolak.
+Jadwal
+Tersedia, Sudah Dibooking
+Tersedia saat dibuat admin; menjadi Sudah Dibooking saat booking dibuat; kembali Tersedia saat booking dibatalkan.
+Lapangan
+Aktif, Nonaktif
+Diatur admin; hanya lapangan aktif yang tampil kepada pelanggan.
+
+[CATATAN PENULIS — hapus setelah dicek: nilai status (booking, jadwal, pembayaran, lapangan) di atas disusun berdasarkan alur use case; sesuaikan dengan nilai yang benar-benar dipakai di kode/database.]
+3.7  Rancangan Antarmuka
+Rancangan antarmuka (mockup) halaman utama sistem ditunjukkan pada gambar berikut.
+[ Tempel rancangan antarmuka: Halaman Registrasi dan Login ]
+Gambar 3.24 Rancangan Antarmuka Halaman Registrasi dan Login
+[ Tempel rancangan antarmuka: Halaman Daftar Lapangan, Jadwal, dan Booking ]
+Gambar 3.25 Rancangan Antarmuka Halaman Daftar Lapangan, Jadwal, dan Booking
+[ Tempel rancangan antarmuka: Halaman Pembayaran dan Status Booking ]
+Gambar 3.26 Rancangan Antarmuka Halaman Pembayaran dan Status Booking
+[ Tempel rancangan antarmuka: Dashboard Admin dan Laporan ]
+Gambar 3.27 Rancangan Antarmuka Dashboard Admin dan Laporan
+3.8  Aturan dan Batasan Bisnis
+Pengguna harus memiliki akun untuk menggunakan fungsi yang membutuhkan autentikasi.
+Pelanggan hanya dapat melakukan booking terhadap jadwal yang tersedia.
+Data booking harus berhubungan dengan lapangan dan jadwal.
+Data pembayaran harus berhubungan dengan booking.
+Pengelolaan data lapangan dan jadwal dilakukan oleh admin.
+Verifikasi pembayaran dilakukan oleh admin.
+Pemilik/pengelola menggunakan sistem untuk melihat informasi laporan.
+Fitur chat admin hanya dapat digunakan pada booking dengan durasi sewa lebih dari 4 jam.
+Pembayaran dapat berupa DP atau lunas dan dinyatakan sah setelah diverifikasi admin.
+BAB 4  PENUTUP
+Dokumen SKPL ini telah mendefinisikan kebutuhan perangkat lunak Sistem Booking Lapangan Olahraga yang meliputi gambaran umum sistem, profil pengguna, kebutuhan fungsional dan non-fungsional, pemodelan use case, use case scenario, activity diagram, class diagram, serta kebutuhan data.
+Dokumen ini menjadi dasar untuk tahap perancangan perangkat lunak, implementasi, dan pengujian. Apabila di kemudian hari terdapat perubahan kebutuhan, dokumen ini akan diperbarui dan dicatat pada riwayat revisi.
+LAMPIRAN A  MATRIKS KETERLACAKAN KEBUTUHAN
+Matriks berikut menunjukkan keterkaitan antara kebutuhan fungsional, use case, kelas utama, dan aktor.
+Tabel A.1 Matriks Keterlacakan
+Kode RF
+Use Case
+Aktor
+Kelas Terkait
+RF-01
+UC-01 Registrasi
+Pelanggan
+User, Pelanggan
+RF-02
+UC-02 Login
+Semua aktor
+User
+RF-03
+UC-03 Lihat Daftar Lapangan
+Pelanggan
+Lapangan
+RF-04
+UC-04 Lihat Detail Lapangan
+Pelanggan
+Lapangan
+RF-05
+UC-05 Lihat Jadwal
+Pelanggan
+Jadwal
+RF-06
+UC-06 Buat Booking
+Pelanggan
+Booking, Jadwal, Lapangan
+RF-07
+UC-07 Pembayaran DP/Lunas
+Pelanggan
+Pembayaran, Booking
+RF-08
+UC-08 Lihat Status Booking
+Pelanggan
+Booking, Pembayaran
+RF-09
+UC-09 Lihat Riwayat Booking
+Pelanggan
+Booking
+RF-10
+UC-10 Batalkan Booking
+Pelanggan
+Booking, Jadwal
+RF-11
+UC-11 Kelola Lapangan
+Admin
+Lapangan
+RF-12
+UC-12 Kelola Jadwal
+Admin
+Jadwal
+RF-13
+UC-13 Kelola Booking
+Admin
+Booking, Jadwal
+RF-14
+UC-14 Verifikasi Pembayaran
+Admin
+Pembayaran, Booking
+RF-15
+UC-15 Kelola Pelanggan
+Admin
+Pelanggan, User
+RF-16
+UC-16 Lihat Laporan Booking
+Pemilik/Pengelola
+Booking
+RF-17
+UC-17 Lihat Laporan Transaksi
+Pemilik/Pengelola
+Pembayaran
+RF-18
+UC-18 Lihat Laporan Pendapatan
+Pemilik/Pengelola
+Pembayaran, Booking
+RF-19
+UC-19 Chat Admin
+Pelanggan
+(kelas chat/pesan)
+RF-20
+UC-20 Balas Pesan Pelanggan
+Admin
+(kelas chat/pesan)

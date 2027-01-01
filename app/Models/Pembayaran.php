@@ -13,11 +13,13 @@ class Pembayaran extends Model
 
     protected $fillable = [
         'id_booking',
+        'jenis',
         'metode_pembayaran',
         'jumlah',
         'tanggal_pembayaran',
         'bukti_pembayaran',
         'status_pembayaran',
+        'alasan_tolak',
     ];
 
     protected function casts(): array
@@ -31,5 +33,10 @@ class Pembayaran extends Model
     public function booking(): BelongsTo
     {
         return $this->belongsTo(Booking::class, 'id_booking', 'id_booking');
+    }
+
+    public function labelJenis(): string
+    {
+        return $this->jenis === 'pelunasan' ? 'Pelunasan' : 'DP';
     }
 }

@@ -15,6 +15,12 @@
                     @if(auth()->user()->isPelanggan())
                         <a href="{{ route('lapangan.index') }}">Lapangan</a>
                         <a href="{{ route('booking.mine') }}">Booking Saya</a>
+                        <a href="{{ route('chat') }}">
+                            Hubungi Admin
+                            @if(($unreadPesan ?? 0) > 0)
+                                <span class="nav-badge">{{ $unreadPesan }}</span>
+                            @endif
+                        </a>
                     @endif
                     @if(auth()->user()->isAdmin())
                         <a href="{{ route('admin.dashboard') }}">Dashboard</a>
@@ -23,6 +29,12 @@
                         <a href="{{ route('admin.booking.index') }}">Booking</a>
                         <a href="{{ route('admin.pembayaran.index') }}">Pembayaran</a>
                         <a href="{{ route('admin.pelanggan.index') }}">Pelanggan</a>
+                        <a href="{{ route('admin.pesan.index') }}">
+                            Pesan
+                            @if(($unreadPesan ?? 0) > 0)
+                                <span class="nav-badge">{{ $unreadPesan }}</span>
+                            @endif
+                        </a>
                     @endif
                     @if(auth()->user()->isPemilik())
                         <a href="{{ route('pemilik.laporan') }}">Laporan</a>
@@ -65,5 +77,6 @@
             <p>&copy; {{ date('Y') }} Sistem Booking Lapangan Olahraga</p>
         </div>
     </footer>
+    @stack('scripts')
 </body>
 </html>

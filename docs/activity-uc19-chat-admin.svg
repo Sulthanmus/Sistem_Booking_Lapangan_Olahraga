@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="720" viewBox="0 0 980 720">
+  <defs>
+    <style>
+      .t { font: 700 16px "Segoe UI", Arial, sans-serif; fill: #15241c; }
+      .h { font: 700 13px "Segoe UI", Arial, sans-serif; fill: #1f7a4d; }
+      .n { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #15241c; }
+      .s { font: 10px "Segoe UI", Arial, sans-serif; fill: #5d6f66; }
+      .lane { fill: #f7faf8; stroke: #1f7a4d; stroke-width: 1.5; }
+      .act { fill: #eef8f1; stroke: #1f7a4d; stroke-width: 1.4; }
+      .sys { fill: #eef3f8; stroke: #2f5d8a; stroke-width: 1.4; }
+      .dec { fill: #fff7e8; stroke: #b8860b; stroke-width: 1.4; }
+      .line { stroke: #33443b; stroke-width: 1.5; fill: none; marker-end: url(#arr); }
+      .start { fill: #15241c; }
+      .end-outer { fill: none; stroke: #15241c; stroke-width: 3; }
+      .end-inner { fill: #15241c; }
+    </style>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="#33443b"/>
+    </marker>
+  </defs>
+
+  <rect width="980" height="720" fill="#ffffff"/>
+  <text class="t" x="490" y="28" text-anchor="middle">Gambar 3.20 Activity Diagram — UC-19 Chat Admin</text>
+  <text class="s" x="490" y="48" text-anchor="middle">RF-19 · Aktor: Pelanggan · Sistem Booking Lapangan Olahraga</text>
+
+  <!-- Swimlanes -->
+  <rect class="lane" x="40" y="70" width="440" height="620" rx="6"/>
+  <rect class="lane" x="500" y="70" width="440" height="620" rx="6"/>
+  <text class="h" x="260" y="95" text-anchor="middle">Pelanggan</text>
+  <text class="h" x="720" y="95" text-anchor="middle">Sistem</text>
+  <line x1="40" y1="110" x2="480" y2="110" stroke="#1f7a4d" stroke-width="1"/>
+  <line x1="500" y1="110" x2="940" y2="110" stroke="#1f7a4d" stroke-width="1"/>
+
+  <!-- Start -->
+  <circle class="start" cx="260" cy="145" r="10"/>
+
+  <!-- Pelanggan actions -->
+  <rect class="act" x="145" y="180" width="230" height="48" rx="10"/>
+  <text class="n" x="260" y="200" text-anchor="middle">Buka Hubungi Admin /</text>
+  <text class="n" x="260" y="216" text-anchor="middle">tombol Chat admin</text>
+
+  <rect class="act" x="145" y="360" width="230" height="48" rx="10"/>
+  <text class="n" x="260" y="380" text-anchor="middle">Tulis pesan kebutuhan</text>
+  <text class="n" x="260" y="396" text-anchor="middle">sewa &gt;4 jam / harian</text>
+
+  <rect class="act" x="145" y="440" width="230" height="40" rx="10"/>
+  <text class="n" x="260" y="464" text-anchor="middle">Tekan tombol Kirim</text>
+
+  <!-- System actions -->
+  <rect class="sys" x="605" y="180" width="230" height="48" rx="10"/>
+  <text class="n" x="720" y="200" text-anchor="middle">Tampilkan halaman chat,</text>
+  <text class="n" x="720" y="216" text-anchor="middle">kontak admin &amp; riwayat</text>
+
+  <!-- Decision -->
+  <polygon class="dec" points="720,300 790,340 720,380 650,340"/>
+  <text class="n" x="720" y="336" text-anchor="middle">Pesan</text>
+  <text class="n" x="720" y="350" text-anchor="middle">kosong?</text>
+
+  <rect class="sys" x="605" y="430" width="230" height="48" rx="10"/>
+  <text class="n" x="720" y="450" text-anchor="middle">Validasi gagal:</text>
+  <text class="n" x="720" y="466" text-anchor="middle">peringatan pesan wajib</text>
+
+  <rect class="sys" x="605" y="530" width="230" height="56" rx="10"/>
+  <text class="n" x="720" y="552" text-anchor="middle">Simpan pesan &amp; tampilkan</text>
+  <text class="n" x="720" y="568" text-anchor="middle">di thread (+ notifikasi admin)</text>
+
+  <!-- End -->
+  <circle class="end-outer" cx="720" cy="640" r="12"/>
+  <circle class="end-inner" cx="720" cy="640" r="7"/>
+
+  <!-- Flows -->
+  <path class="line" d="M260 155 V180"/>
+  <path class="line" d="M375 204 H605"/>
+  <path class="line" d="M260 228 V360"/>
+  <path class="line" d="M260 408 V440"/>
+  <path class="line" d="M375 460 H650"/>
+  <path class="line" d="M650 460 V380"/>
+  <!-- no: kosong = ke peringatan -->
+  <path class="line" d="M720 380 V430"/>
+  <text class="s" x="735" y="410">Ya</text>
+  <path class="line" d="M605 454 H400"/>
+  <path class="line" d="M400 454 V408"/>
+  <!-- tidak kosong -->
+  <path class="line" d="M790 340 H860 V558 H835"/>
+  <text class="s" x="845" y="330">Tidak</text>
+  <path class="line" d="M720 586 V628"/>
+
+  <text class="s" x="490" y="700" text-anchor="middle">Alternative: pesan kosong → kembali ke langkah tulis pesan. Pra-kondisi: pelanggan sudah login.</text>
+</svg>

@@ -37,7 +37,7 @@ class LaporanController extends Controller
 
         $perLapangan = Booking::query()
             ->join('lapangan', 'booking.id_lapangan', '=', 'lapangan.id_lapangan')
-            ->where('booking.status_booking', 'terkonfirmasi')
+            ->whereIn('booking.status_booking', ['terkonfirmasi', 'lunas'])
             ->whereDate('booking.tanggal_booking', '>=', $dari)
             ->whereDate('booking.tanggal_booking', '<=', $sampai)
             ->select('lapangan.nama_lapangan', DB::raw('COUNT(*) as jumlah'), DB::raw('SUM(booking.total_harga) as pendapatan'))

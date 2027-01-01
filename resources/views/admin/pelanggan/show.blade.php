@@ -26,7 +26,7 @@
                 <tr>
                     <td>{{ $b->kode_booking }}</td>
                     <td>{{ $b->lapangan->nama_lapangan }}</td>
-                    <td>{{ $b->jadwal->tanggal->format('d/m/Y') }} {{ substr($b->jadwal->jam_mulai,0,5) }}</td>
+                    <td>{{ $b->labelWaktu() }}</td>
                     <td>{{ str_replace('_',' ', $b->status_booking) }}</td>
                     <td>Rp {{ number_format($b->total_harga, 0, ',', '.') }}</td>
                 </tr>

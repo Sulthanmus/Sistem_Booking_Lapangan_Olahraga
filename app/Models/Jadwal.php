@@ -35,7 +35,10 @@ class Jadwal extends Model
 
     public function booking(): HasOne
     {
-        return $this->hasOne(Booking::class, 'id_jadwal', 'id_jadwal');
+        return $this->hasOne(Booking::class, 'id_jadwal', 'id_jadwal')
+            ->ofMany(['id_booking' => 'max'], function ($query) {
+                $query->where('status_booking', '!=', 'dibatalkan');
+            });
     }
 
     public function scopeTersedia($query)

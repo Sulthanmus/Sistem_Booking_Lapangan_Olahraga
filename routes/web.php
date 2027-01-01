@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BookingController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\LapanganController;
@@ -36,6 +37,9 @@ Route::middleware('auth')->group(function () {
 
         Route::get('/pembayaran/{booking}', [PembayaranController::class, 'create'])->name('pembayaran.create');
         Route::post('/pembayaran/{booking}', [PembayaranController::class, 'store'])->name('pembayaran.store');
+
+        Route::get('/chat', [ChatController::class, 'pelanggan'])->name('chat');
+        Route::post('/chat', [ChatController::class, 'kirimPelanggan'])->name('chat.kirim');
     });
 
     // Admin
@@ -62,6 +66,10 @@ Route::middleware('auth')->group(function () {
         Route::get('/pembayaran', [PembayaranController::class, 'adminIndex'])->name('pembayaran.index');
         Route::post('/pembayaran/{pembayaran}/verifikasi', [PembayaranController::class, 'verify'])->name('pembayaran.verify');
         Route::post('/pembayaran/{pembayaran}/tolak', [PembayaranController::class, 'reject'])->name('pembayaran.reject');
+
+        Route::get('/pesan', [ChatController::class, 'adminIndex'])->name('pesan.index');
+        Route::get('/pesan/{percakapan}', [ChatController::class, 'adminShow'])->name('pesan.show');
+        Route::post('/pesan/{percakapan}', [ChatController::class, 'kirimAdmin'])->name('pesan.kirim');
 
         Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
         Route::get('/pelanggan/{pelanggan}', [PelangganController::class, 'show'])->name('pelanggan.show');

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>User Manual — Sistem Booking Lapangan Olahraga</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm; }
+  :root {
+    --ink: #15241c;
+    --muted: #5d6f66;
+    --brand: #1f7a4d;
+    --line: #d7e2db;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    color: var(--ink);
+    font-size: 11pt;
+    line-height: 1.45;
+  }
+  .cover {
+    page-break-after: always;
+    min-height: 240mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border: 2px solid var(--brand);
+    padding: 24mm 16mm;
+  }
+  .cover .eyebrow {
+    color: var(--brand);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 10pt;
+  }
+  .cover h1 {
+    margin: 12px 0 8px;
+    font-size: 26pt;
+    color: var(--brand);
+    letter-spacing: -0.02em;
+  }
+  .cover .sub { color: var(--muted); max-width: 420px; }
+  .cover .meta {
+    margin-top: 40px;
+    color: var(--muted);
+    font-size: 10pt;
+  }
+  h1, h2, h3 { color: var(--brand); page-break-after: avoid; }
+  h2 {
+    margin-top: 22px;
+    padding-bottom: 4px;
+    border-bottom: 1.5px solid var(--line);
+    font-size: 14pt;
+  }
+  h3 { margin-top: 14px; font-size: 12pt; }
+  p, li { orphans: 3; widows: 3; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 14px;
+    font-size: 10pt;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: #eef8f1; }
+  code, .mono {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9.5pt;
+    background: #f3f6f4;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+  pre {
+    background: #f3f6f4;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 9.5pt;
+    white-space: pre-wrap;
+  }
+  .note {
+    background: #eef8f1;
+    border-left: 4px solid var(--brand);
+    padding: 8px 12px;
+    margin: 10px 0;
+  }
+  .toc a { color: var(--ink); text-decoration: none; }
+  .toc li { margin: 4px 0; }
+  .footer-note {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 9pt;
+    border-top: 1px solid var(--line);
+    padding-top: 8px;
+  }
+  ol.steps li { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="eyebrow">Dokumen Panduan Pengguna</div>
+  <h1>User Manual</h1>
+  <p class="sub"><strong>Sistem Booking Lapangan Olahraga</strong><br>
+  Aplikasi web pemesanan lapangan (futsal, badminton, basket, tenis)</p>
+  <div class="meta">
+    S1 Informatika — Telkom University<br>
+    Versi aplikasi: pengembangan Impal 2026<br>
+    Dokumen ini untuk pelanggan, admin, dan pemilik/pengelola
+  </div>
+</section>
+
+<h2>Daftar Isi</h2>
+<ol class="toc">
+  <li>Informasi Umum</li>
+  <li>Memulai Aplikasi</li>
+  <li>Panduan Pelanggan</li>
+  <li>Panduan Admin</li>
+  <li>Panduan Pemilik / Pengelola</li>
+  <li>Alur Singkat End-to-End</li>
+  <li>Informasi Pembayaran &amp; Kontak</li>
+  <li>Tips &amp; Troubleshooting</li>
+  <li>Keamanan Singkat</li>
+</ol>
+
+<h2>1. Informasi Umum</h2>
+<table>
+  <tr><th>Item</th><th>Keterangan</th></tr>
+  <tr><td>Nama sistem</td><td>Sistem Booking Lapangan Olahraga</td></tr>
+  <tr><td>Jenis</td><td>Aplikasi web (browser)</td></tr>
+  <tr><td>Alamat lokal</td><td><span class="mono">http://127.0.0.1:8000</span></td></tr>
+  <tr><td>Bahasa UI</td><td>Indonesia</td></tr>
+</table>
+
+<h3>1.1 Jenis Pengguna</h3>
+<table>
+  <tr><th>Role</th><th>Fungsi utama</th></tr>
+  <tr><td>Pelanggan</td><td>Mencari lapangan, booking jadwal, bayar DP/pelunasan, chat admin</td></tr>
+  <tr><td>Admin</td><td>Kelola lapangan &amp; jadwal, verifikasi pembayaran, balas pesan, kelola pelanggan</td></tr>
+  <tr><td>Pemilik</td><td>Melihat laporan booking, transaksi, dan pendapatan</td></tr>
+</table>
+
+<h3>1.2 Akun Demo (password: <span class="mono">password</span>)</h3>
+<table>
+  <tr><th>Email</th><th>Role</th></tr>
+  <tr><td>andi@email.com / siti@email.com / doni@email.com</td><td>Pelanggan</td></tr>
+  <tr><td>admin@booking.com</td><td>Admin</td></tr>
+  <tr><td>pemilik@booking.com</td><td>Pemilik</td></tr>
+</table>
+
+<h2>2. Memulai Aplikasi</h2>
+<ol class="steps">
+  <li>Pastikan MySQL (Laragon/XAMPP) aktif.</li>
+  <li>Di folder proyek jalankan: <span class="mono">php artisan serve</span></li>
+  <li>Buka browser ke <span class="mono">http://127.0.0.1:8000</span>.</li>
+  <li>Pilih <strong>Masuk</strong> atau <strong>Daftar</strong> (untuk pelanggan baru).</li>
+</ol>
+
+<h2>3. Panduan Pelanggan</h2>
+
+<h3>3.1 Registrasi &amp; Login</h3>
+<ol class="steps">
+  <li>Klik <strong>Daftar</strong>, isi nama, email, telepon, dan password.</li>
+  <li>Setelah daftar, login lewat <strong>Masuk</strong>.</li>
+  <li>Setelah login, menu yang muncul: <strong>Lapangan</strong>, <strong>Booking Saya</strong>, <strong>Hubungi Admin</strong>.</li>
+</ol>
+
+<h3>3.2 Melihat Lapangan &amp; Jadwal</h3>
+<ol class="steps">
+  <li>Klik <strong>Lapangan</strong>.</li>
+  <li>Pilih lapangan yang diinginkan → buka detail.</li>
+  <li>Di panel <strong>Jadwal Tersedia</strong>: pilih tanggal, klik jam mulai lalu jam akhir untuk beberapa jam berurutan.</li>
+  <li>Total harga muncul sesuai jumlah jam.</li>
+</ol>
+<div class="note">
+  <strong>Batasan:</strong> booking mandiri maksimal <strong>4 jam</strong>.
+  Sewa lebih dari 4 jam atau harian → gunakan <strong>Hubungi Admin</strong> (bagian 3.6).
+</div>
+
+<h3>3.3 Membuat Booking</h3>
+<ol class="steps">
+  <li>Setelah jam dipilih, klik <strong>Lanjut Booking</strong>.</li>
+  <li>Periksa rincian: lapangan, tanggal, jam, total, DP (30%), sisa.</li>
+  <li>Klik <strong>Buat Booking &amp; Bayar DP</strong>.</li>
+  <li>Slot ditahan sementara. Bayar DP dalam <strong>2 jam</strong>, atau booking otomatis dibatalkan.</li>
+</ol>
+
+<h3>3.4 Pembayaran DP</h3>
+<ol class="steps">
+  <li>Pilih metode: Transfer Bank, E-Wallet, atau QRIS (ikuti instruksi di halaman).</li>
+  <li>Transfer tepat nominal DP, lalu unggah bukti pembayaran (gambar).</li>
+  <li>Klik <strong>Kirim Bukti DP</strong> → status menjadi Menunggu Verifikasi.</li>
+</ol>
+<p>Jika ditolak admin, baca alasan penolakan lalu unggah ulang bukti yang benar.</p>
+
+<h3>3.5 Status Booking &amp; Pelunasan</h3>
+<table>
+  <tr><th>Status</th><th>Arti</th></tr>
+  <tr><td>Menunggu DP</td><td>Belum bayar / perlu unggah ulang DP</td></tr>
+  <tr><td>Menunggu Verifikasi</td><td>Bukti menunggu dicek admin</td></tr>
+  <tr><td>DP Diterima (Belum Lunas)</td><td>DP OK; sisa bisa dilunasi</td></tr>
+  <tr><td>Lunas</td><td>DP + pelunasan sudah diverifikasi</td></tr>
+  <tr><td>Dibatalkan</td><td>Booking batal; slot dibuka lagi</td></tr>
+</table>
+<p><strong>Pelunasan:</strong> setelah DP diterima, klik <strong>Bayar Pelunasan</strong>, bayar sisa, unggah bukti.</p>
+<p><strong>Pembatalan pelanggan:</strong> hanya sebelum DP diverifikasi.</p>
+
+<h3>3.6 Hubungi Admin (sewa panjang / harian)</h3>
+<ol class="steps">
+  <li>Klik <strong>Hubungi Admin</strong>, atau tombol <strong>Chat admin</strong> di detail lapangan.</li>
+  <li>Tulis pesan (tanggal, lapangan, durasi/harian).</li>
+  <li>Kirim. Admin membalas di percakapan yang sama.</li>
+  <li>Contact person (telepon/WhatsApp) tersedia untuk kontak cepat; riwayat resmi tetap di chat sistem.</li>
+</ol>
+
+<h2>4. Panduan Admin</h2>
+<p>Login dengan <span class="mono">admin@booking.com</span>.</p>
+
+<h3>4.1 Dashboard</h3>
+<p>Ringkasan data dan booking terbaru.</p>
+
+<h3>4.2 Kelola Lapangan</h3>
+<p>Menu <strong>Lapangan</strong>: tambah/ubah/hapus. Isi nama, jenis, harga/jam, lokasi, fasilitas, deskripsi, foto, status aktif/nonaktif.</p>
+
+<h3>4.3 Kelola Jadwal</h3>
+<p>Menu <strong>Jadwal</strong>: tambah slot tanggal + jam. Sistem menolak jam bentrok. Jadwal yang sudah dibooking tidak boleh dihapus atau diubah ke tersedia tanpa membatalkan booking.</p>
+
+<h3>4.4 Kelola Booking</h3>
+<p>Menu <strong>Booking</strong>: pantau semua booking. Admin dapat membatalkan booking aktif untuk membuka slot.</p>
+
+<h3>4.5 Verifikasi Pembayaran</h3>
+<ol class="steps">
+  <li>Buka menu <strong>Pembayaran</strong>.</li>
+  <li>Lihat jenis (DP/Pelunasan), nominal, dan bukti.</li>
+  <li><strong>Verifikasi</strong> jika valid, atau <strong>Tolak</strong> + isi alasan jika palsu/salah.</li>
+</ol>
+<ul>
+  <li>DP diverifikasi → booking terkonfirmasi (slot terkunci).</li>
+  <li>Pelunasan diverifikasi → booking lunas.</li>
+  <li>Ditolak → pelanggan unggah ulang.</li>
+</ul>
+
+<h3>4.6 Kelola Pelanggan</h3>
+<p>Menu <strong>Pelanggan</strong>: lihat, ubah, atau hapus. Menghapus pelanggan membatalkan booking aktif dan membuka slot.</p>
+
+<h3>4.7 Pesan / Chat</h3>
+<ol class="steps">
+  <li>Buka menu <strong>Pesan</strong> (ada badge jika ada pesan baru).</li>
+  <li>Buka percakapan pelanggan.</li>
+  <li>Tulis balasan → <strong>Kirim balasan</strong>.</li>
+</ol>
+
+<h2>5. Panduan Pemilik / Pengelola</h2>
+<p>Login dengan <span class="mono">pemilik@booking.com</span>.</p>
+<ol class="steps">
+  <li>Buka menu <strong>Laporan</strong>.</li>
+  <li>Pilih periode tanggal (dari–sampai).</li>
+  <li>Lihat laporan booking, transaksi, pendapatan, dan ringkasan per lapangan.</li>
+</ol>
+
+<h2>6. Alur Singkat End-to-End</h2>
+<pre>Pelanggan daftar/login
+        ↓
+Pilih lapangan &amp; jam (maks. 4 jam)
+        ↓
+Buat booking → bayar DP + unggah bukti
+        ↓
+Admin verifikasi DP
+        ↓
+(opsional) Pelunasan → admin verifikasi → Lunas</pre>
+<p>Sewa &gt; 4 jam / harian:</p>
+<pre>Pelanggan → Hubungi Admin (chat)
+        ↓
+Admin balas &amp; atur secara manual</pre>
+
+<h2>7. Informasi Pembayaran &amp; Kontak</h2>
+<table>
+  <tr><th>Metode</th><th>Detail (demo)</th></tr>
+  <tr><td>Transfer Bank</td><td>BCA 1234567890 a.n. Booking Lapangan Olahraga</td></tr>
+  <tr><td>E-Wallet</td><td>DANA/GoPay/OVO 081234567890</td></tr>
+  <tr><td>QRIS</td><td>Scan gambar QRIS di halaman bayar</td></tr>
+</table>
+<p>DP default: <strong>30%</strong> dari total. Batas bayar DP: <strong>2 jam</strong> setelah booking.</p>
+<table>
+  <tr><th>Contact person</th><th>Nilai</th></tr>
+  <tr><td>Nama</td><td>Rina Amelia</td></tr>
+  <tr><td>Telepon</td><td>081234567890</td></tr>
+</table>
+
+<h2>8. Tips &amp; Troubleshooting</h2>
+<table>
+  <tr><th>Masalah</th><th>Solusi</th></tr>
+  <tr><td>Tidak bisa login</td><td>Cek email/password; coba akun demo</td></tr>
+  <tr><td>Slot tidak muncul</td><td>Admin belum buat jadwal, tanggal lewat, atau sudah dibooking</td></tr>
+  <tr><td>Tidak bisa pilih &gt; 4 jam</td><td>Gunakan Hubungi Admin</td></tr>
+  <tr><td>Booking hilang sendiri</td><td>Lewat batas 2 jam tanpa DP diverifikasi → auto batal</td></tr>
+  <tr><td>Bukti ditolak</td><td>Baca alasan, unggah bukti sesuai nominal &amp; metode</td></tr>
+  <tr><td>Foto/bukti tidak tampil</td><td>Jalankan <span class="mono">php artisan storage:link</span></td></tr>
+  <tr><td>Error database</td><td>Pastikan MySQL nyala &amp; migrate sudah dijalankan</td></tr>
+</table>
+
+<h2>9. Keamanan Singkat</h2>
+<ul>
+  <li>Password disimpan ter-hash.</li>
+  <li>Setiap role hanya mengakses menu sesuai haknya.</li>
+  <li>Bukti pembayaran dicek manual oleh admin.</li>
+  <li>Upload bukti hanya menerima file gambar dengan batas ukuran.</li>
+</ul>
+
+<p class="footer-note">
+  Dokumen ini mengikuti perilaku aplikasi Sistem Booking Lapangan Olahraga versi pengembangan tugas Impal.<br>
+  File sumber Markdown: <span class="mono">USER_MANUAL.md</span>
+</p>
+
+</body>
+</html>

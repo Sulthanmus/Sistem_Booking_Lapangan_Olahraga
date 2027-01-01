@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Jadwal;
 use App\Models\Lapangan;
+use App\Services\BookingService;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class JadwalController extends Controller
 {
@@ -36,6 +38,8 @@ class JadwalController extends Controller
     public function store(Request $request)
     {
         $data = $this->validated($request);
+        $this->assertTidakOverlap($data);
+
         Jadwal::create($data);
 
         return redirect()->route('admin.jadwal.index')
@@ -51,11 +55,12 @@ class JadwalController extends Controller
 
     public function update(Request $request, Jadwal $jadwal)
     {
-        if ($jadwal->status === 'dibooking' && $request->status === 'tersedia' && $jadwal->booking) {
+        if ($request->status === 'tersedia' && BookingService::jadwalPunyaBookingAktif($jadwal->id_jadwal)) {
             return back()->with('error', 'Jadwal sudah dibooking. Batalkan booking terlebih dahulu.');
         }
 
         $data = $this->validated($request);
+        $this->assertTidakOverlap($data, $jadwal->id_jadwal);
         $jadwal->update($data);
 
         return redirect()->route('admin.jadwal.index')
@@ -64,8 +69,12 @@ class JadwalController extends Controller
 
     public function destroy(Jadwal $jadwal)
     {
-        if ($jadwal->status === 'dibooking') {
+        if ($jadwal->status === 'dibooking' || BookingService::jadwalPunyaBookingAktif($jadwal->id_jadwal)) {
             return back()->with('error', 'Tidak dapat menghapus jadwal yang sudah dibooking.');
+        }
+
+        if (\Illuminate\Support\Facades\DB::table('booking_jadwal')->where('id_jadwal', $jadwal->id_jadwal)->exists()) {
+            return back()->with('error', 'Jadwal ini masih terkait riwayat booking, tidak dapat dihapus.');
         }
 
         $jadwal->delete();
@@ -88,5 +97,28 @@ class JadwalController extends Controller
         $data['jam_selesai'] = substr($data['jam_selesai'], 0, 5);
 
         return $data;
+    }
+
+    private function assertTidakOverlap(array $data, ?int $kecualiId = null): void
+    {
+        $mulai = $data['jam_mulai'];
+        $selesai = $data['jam_selesai'];
+
+        $overlap = Jadwal::query()
+            ->where('id_lapangan', $data['id_lapangan'])
+            ->whereDate('tanggal', $data['tanggal'])
+            ->when($kecualiId, fn ($q) => $q->where('id_jadwal', '!=', $kecualiId))
+            ->where(function ($q) use ($mulai, $selesai) {
+                // overlap jika mulai < selesai_lain AND selesai > mulai_lain
+                $q->where('jam_mulai', '<', $selesai)
+                    ->where('jam_selesai', '>', $mulai);
+            })
+            ->exists();
+
+        if ($overlap) {
+            throw ValidationException::withMessages([
+                'jam_mulai' => 'Jam bentrok dengan jadwal lain di lapangan & tanggal yang sama.',
+            ]);
+        }
     }
 }

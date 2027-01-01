@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Lapangan;
+use App\Services\BookingService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -22,6 +23,8 @@ class LapanganController extends Controller
 
     public function show(Lapangan $lapangan)
     {
+        BookingService::lepasKadaluarsa();
+
         abort_if($lapangan->status !== 'aktif' && ! auth()->user()?->isAdmin(), 404);
 
         $jadwals = $lapangan->jadwals()
