@@ -35,7 +35,20 @@ esac
 
 php artisan storage:link --force >/dev/null 2>&1 || php artisan storage:link >/dev/null 2>&1 || true
 
-# Database dikelola Railway bisa telat siap beberapa detik saat pertama kali boot.
+# Container gratis Back4App tidak menyediakan database eksternal. Untuk mode SQLite,
+# salin database hasil seed yang ditanam di image bila file kerja belum ada.
+if [ "${DB_CONNECTION:-}" = "sqlite" ]; then
+    DB_FILE="${DB_DATABASE:-/var/www/html/storage/app/database.sqlite}"
+    if [ ! -s "${DB_FILE}" ]; then
+        mkdir -p "$(dirname "${DB_FILE}")"
+        cp /var/www/html/docker/production.seed.sqlite "${DB_FILE}"
+    fi
+    touch "${DB_FILE}"
+    chown www-data:www-data "${DB_FILE}"
+    chmod ug+rw "${DB_FILE}"
+fi
+
+# Database dikelola penyedia hosting bisa telat siap beberapa detik saat pertama kali boot.
 attempts=0
 until php artisan migrate --force --no-interaction; do
     attempts=$((attempts + 1))
