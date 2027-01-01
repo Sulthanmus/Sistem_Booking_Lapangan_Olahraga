@@ -7,8 +7,10 @@ cd /var/www/html
 LISTEN_PORT="${PORT:-8080}"
 sed -ri "s/^Listen [0-9]+/Listen ${LISTEN_PORT}/" /etc/apache2/ports.conf
 sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${LISTEN_PORT}>/" /etc/apache2/sites-available/000-default.conf
-export APP_URL="${APP_URL:-${RENDER_EXTERNAL_URL:-http://localhost:${LISTEN_PORT}}}"
-export ASSET_URL="${ASSET_URL:-${APP_URL}}"
+if [ -n "${RENDER_EXTERNAL_URL:-}" ]; then
+    export APP_URL="${APP_URL:-${RENDER_EXTERNAL_URL}}"
+    export ASSET_URL="${ASSET_URL:-${APP_URL}}"
+fi
 
 mkdir -p \
     storage/app/public/bukti \
