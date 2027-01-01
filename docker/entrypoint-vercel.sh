@@ -12,6 +12,7 @@ sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${LISTEN_PORT}>/" /etc/apache2
 # adalah /tmp; compiled view Blade disimpan di sana dan dibuat ulang bila perlu.
 export VIEW_COMPILED_PATH=/tmp/laravel/views
 mkdir -p "${VIEW_COMPILED_PATH}"
+chmod 0777 "${VIEW_COMPILED_PATH}"
 
 export APP_URL="${APP_URL:-https://${VERCEL_PROJECT_PRODUCTION_URL:-localhost}}"
 export ASSET_URL="${ASSET_URL:-${APP_URL}}"
