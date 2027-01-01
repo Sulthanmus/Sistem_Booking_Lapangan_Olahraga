@@ -37,8 +37,8 @@
                     <td>Rp {{ number_format($p->jumlah, 0, ',', '.') }}</td>
                     <td>
                         @if($p->bukti_pembayaran)
-                            <a href="{{ asset('storage/'.$p->bukti_pembayaran) }}" target="_blank">
-                                <img class="thumb" src="{{ asset('storage/'.$p->bukti_pembayaran) }}" alt="Bukti">
+                            <a href="{{ \App\Support\MediaStorage::url($p->bukti_pembayaran) }}" target="_blank">
+                                <img class="thumb" src="{{ \App\Support\MediaStorage::url($p->bukti_pembayaran) }}" alt="Bukti">
                             </a>
                         @else
                             —

@@ -38,7 +38,7 @@
             <input type="file" name="foto" accept="image/*">
         </label>
         @if($lapangan->foto)
-            <img class="thumb" src="{{ asset('storage/'.$lapangan->foto) }}" alt="Foto lapangan">
+            <img class="thumb" src="{{ \App\Support\MediaStorage::url($lapangan->foto) }}" alt="Foto lapangan">
         @endif
         <label>Status
             <select name="status" required>

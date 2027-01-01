@@ -7,11 +7,15 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\JadwalController;
 use App\Http\Controllers\LapanganController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\MediaController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PembayaranController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/media/{publicId}', [MediaController::class, 'show'])
+    ->where('publicId', '[A-Za-z0-9]+')
+    ->name('media.show');
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');

@@ -4,10 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Booking;
 use App\Models\Pembayaran;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
 
 class PembayaranController extends Controller
 {
@@ -77,7 +77,7 @@ class PembayaranController extends Controller
             $jumlah = (float) $booking->sisa_bayar;
         }
 
-        $path = $request->file('bukti_pembayaran')->store('bukti', 'public');
+        $path = MediaStorage::put($request->file('bukti_pembayaran'), 'bukti');
 
         DB::transaction(function () use ($booking, $data, $path, $jenis, $jumlah) {
             $existing = $booking->pembayarans()
@@ -88,7 +88,7 @@ class PembayaranController extends Controller
 
             if ($existing && $existing->status_pembayaran !== 'diverifikasi') {
                 if ($existing->bukti_pembayaran) {
-                    Storage::disk('public')->delete($existing->bukti_pembayaran);
+                    MediaStorage::delete($existing->bukti_pembayaran);
                 }
                 $existing->update([
                     'metode_pembayaran' => $data['metode_pembayaran'],

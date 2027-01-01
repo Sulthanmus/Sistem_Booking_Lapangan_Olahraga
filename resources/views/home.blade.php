@@ -36,7 +36,7 @@
             <article class="card">
                 <div class="card-media">
                     @if($lapangan->foto)
-                        <img src="{{ asset('storage/'.$lapangan->foto) }}" alt="{{ $lapangan->nama_lapangan }}">
+                        <img src="{{ \App\Support\MediaStorage::url($lapangan->foto) }}" alt="{{ $lapangan->nama_lapangan }}">
                     @else
                         {{ $lapangan->jenis_lapangan }}
                     @endif

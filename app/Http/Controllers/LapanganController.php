@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\Booking;
 use App\Models\Lapangan;
 use App\Services\BookingService;
+use App\Support\MediaStorage;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
 
 class LapanganController extends Controller
 {
@@ -53,7 +53,7 @@ class LapanganController extends Controller
         $data = $this->validated($request);
 
         if ($request->hasFile('foto')) {
-            $data['foto'] = $request->file('foto')->store('lapangan', 'public');
+            $data['foto'] = MediaStorage::put($request->file('foto'), 'lapangan');
         }
 
         Lapangan::create($data);
@@ -73,9 +73,9 @@ class LapanganController extends Controller
 
         if ($request->hasFile('foto')) {
             if ($lapangan->foto) {
-                Storage::disk('public')->delete($lapangan->foto);
+                MediaStorage::delete($lapangan->foto);
             }
-            $data['foto'] = $request->file('foto')->store('lapangan', 'public');
+            $data['foto'] = MediaStorage::put($request->file('foto'), 'lapangan');
         }
 
         $lapangan->update($data);
@@ -87,7 +87,7 @@ class LapanganController extends Controller
     public function destroy(Lapangan $lapangan)
     {
         if ($lapangan->foto) {
-            Storage::disk('public')->delete($lapangan->foto);
+            MediaStorage::delete($lapangan->foto);
         }
 
         $lapangan->delete();

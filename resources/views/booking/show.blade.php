@@ -44,8 +44,8 @@
                 </div>
                 <div class="muted">{{ str_replace('_',' ', $p->metode_pembayaran) }} · Rp {{ number_format($p->jumlah, 0, ',', '.') }}</div>
                 @if($p->bukti_pembayaran)
-                    <a href="{{ asset('storage/'.$p->bukti_pembayaran) }}" target="_blank">
-                        <img class="thumb" src="{{ asset('storage/'.$p->bukti_pembayaran) }}" alt="Bukti">
+                    <a href="{{ \App\Support\MediaStorage::url($p->bukti_pembayaran) }}" target="_blank">
+                        <img class="thumb" src="{{ \App\Support\MediaStorage::url($p->bukti_pembayaran) }}" alt="Bukti">
                     </a>
                 @endif
                 @if($p->status_pembayaran === 'ditolak' && $p->alasan_tolak)

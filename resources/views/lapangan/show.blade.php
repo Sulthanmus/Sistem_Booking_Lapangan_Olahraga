@@ -21,7 +21,7 @@
     <div class="panel">
         <div class="card-media" style="border-radius:12px;margin-bottom:1rem">
             @if($lapangan->foto)
-                <img src="{{ asset('storage/'.$lapangan->foto) }}" alt="{{ $lapangan->nama_lapangan }}" style="border-radius:12px">
+                <img src="{{ \App\Support\MediaStorage::url($lapangan->foto) }}" alt="{{ $lapangan->nama_lapangan }}" style="border-radius:12px">
             @else
                 {{ $lapangan->jenis_lapangan }}
             @endif
