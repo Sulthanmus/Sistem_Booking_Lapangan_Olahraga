@@ -28,24 +28,8 @@ case "${APP_KEY}" in
     *) export APP_KEY="base64:${APP_KEY}" ;;
 esac
 
-# Neon dapat telat siap beberapa detik saat pertama kali dibuat.
-attempts=0
-until php artisan migrate --force --no-interaction; do
-    attempts=$((attempts + 1))
-    if [ "$attempts" -ge 12 ]; then
-        echo "Migrasi PostgreSQL gagal setelah $attempts percobaan." >&2
-        exit 1
-    fi
-    echo "Database belum siap (percobaan $attempts), mencoba lagi..."
-    sleep 2
-done
-
-if [ "${SEED_DEMO_DATA:-false}" = "true" ]; then
-    users=$(php artisan tinker --execute='echo \App\Models\User::count();' 2>/dev/null | tr -cd '0-9')
-    if [ "${users:-0}" = "0" ]; then
-        echo "Mengisi data demo awal..."
-        php artisan db:seed --force --no-interaction
-    fi
-fi
+# Beberapa instance serverless dapat boot bersamaan. Advisory lock PostgreSQL
+# membuat hanya satu instance yang menjalankan migrasi/seed pada saat yang sama.
+php docker/vercel_bootstrap.php
 
 exec "$@"
